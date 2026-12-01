@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início | StockControl</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e6fd9">
+    <link rel="icon" href="assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('tema') || 'escuro'; } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/dados.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body data-tela="inicio">
+<div class="layout" data-menu="inicio">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="conteudo">
+        <div id="topoContainer"></div>
+
+        <h1 class="titulo-grande" id="boasVindas">Bem vindo!</h1>
+
+        <form class="pesquisa" id="formPesquisaInicio" action="produtos.html" method="get">
+            <input type="search" name="q" placeholder="Pesquisar..." aria-label="Pesquisar">
+        </form>
+
+        <section class="cards">
+            <div class="card-info">
+                <div class="card-icone azul">&#128230;</div>
+                <div>
+                    <p class="card-titulo">Produtos em estoque</p>
+                    <p class="card-numero azul" id="numTotalItens">0</p>
+                    <p class="card-sub">Total de itens disponíveis</p>
+                    <span class="selo selo-azul" id="seloTotalProdutos">0 produtos cadastrados</span>
+                </div>
+            </div>
+
+            <a class="card-info" id="cardBaixoEstoque" href="produtos.html?filtro=baixo">
+                <div class="card-icone laranja">&#9888;</div>
+                <div>
+                    <p class="card-titulo">Itens com baixo estoque</p>
+                    <p class="card-numero laranja" id="numBaixoEstoque">0</p>
+                    <p class="card-sub">Precisam de atenção</p>
+                    <span class="selo selo-laranja">estoque &le; mínimo</span>
+                </div>
+            </a>
+        </section>
+
+        <div class="tabela-box">
+            <table class="tabela">
+                <thead>
+                    <tr><th>Data/Hora</th><th>Tipo</th><th>Produto</th><th>Quantidade</th><th>Usuário</th></tr>
+                </thead>
+                <tbody id="listaMovimentacoes"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

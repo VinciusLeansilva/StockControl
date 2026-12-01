@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido | StockControl</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e6fd9">
+    <link rel="icon" href="assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('tema') || 'escuro'; } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/dados.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body data-tela="pedido">
+<div class="layout" data-menu="separacao">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="conteudo">
+        <div id="topoContainer"></div>
+
+        <a href="separacao.html" class="voltar" id="linkVoltarSeparacao">&larr; Voltar</a>
+
+        <h1 class="titulo-nota">Dados da nota</h1>
+        <span class="status" id="statusNota"></span>
+
+        <dl class="dados-nota">
+            <div><dt>Destinatário</dt><dd id="notaDestinatario">—</dd></div>
+            <div><dt>Número</dt><dd id="notaNumero">—</dd></div>
+            <div><dt>Data de emissão</dt><dd id="notaData">—</dd></div>
+            <div><dt>Volumes</dt><dd id="notaVolumes">—</dd></div>
+        </dl>
+
+        <h2 class="subtitulo">Itens da nota</h2>
+        <div class="tabela-box escura sem-corte">
+            <table class="tabela">
+                <thead><tr><th></th><th>Produto</th><th>Cód.(SKU)</th><th>Quantidade</th><th>Transportadora</th></tr></thead>
+                <tbody id="tbodyItensNota"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<!-- Janela "Número de volumes" (tela 14 do protótipo) -->
+<div class="modal-fundo" id="modalVolumes" hidden>
+    <form id="formVolumes" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloVolumes">
+        <button type="button" class="modal-x" data-fechar aria-label="Fechar">&times;</button>
+        <h3 id="tituloVolumes">Número de volumes</h3>
+        <input type="number" id="campoVolumes" min="1" placeholder="Informar volumes..." required>
+        <div class="modal-botoes">
+            <button type="submit" class="btn btn-azul">Confirmar</button>
+            <button type="button" class="btn btn-cinza" data-fechar>Cancelar</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+    "name": "StockControl - Controle Inteligente de Estoque",
+    "short_name": "StockControl",
+    "description": "Sistema web de controle de estoque, vendas, separação e expedição em HTML, CSS e JS puros.",
+    "start_url": "index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#25262a",
+    "theme_color": "#1e6fd9",
+    "lang": "pt-BR",
+    "icons": [
+        { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+        { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    ]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local do produto | StockControl</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e6fd9">
+    <link rel="icon" href="assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('tema') || 'escuro'; } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/dados.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body data-tela="local">
+<div class="layout" data-menu="cadastros">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="conteudo">
+        <div id="topoContainer"></div>
+
+        <h1 class="titulo-pagina">LOCAL PRODUTO &#128230;</h1>
+        <p class="destaque">Ache qualquer produto do estoque bem aqui: localizamos o produto e mostramos onde ele se encontra.</p>
+
+        <form class="barra-pesquisa" id="formLocal">
+            <input type="search" id="campoLocalizar" placeholder="&#128269; SKU, código de barras ou nome" autofocus>
+            <button type="submit" class="btn btn-branco">Localizar</button>
+        </form>
+
+        <div class="tabela-box" id="resultadoLocal" hidden>
+            <table class="tabela">
+                <thead><tr><th>Produto</th><th>SKU</th><th>Cod. Barras</th><th>Local do produto no estoque</th></tr></thead>
+                <tbody id="tbodyLocal"></tbody>
+            </table>
+        </div>
+
+        <nav class="submenu" id="submenuCadastros" data-sub="local"></nav>
+    </main>
+</div>
+</body>
+</html>

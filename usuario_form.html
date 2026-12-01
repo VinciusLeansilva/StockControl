@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar usuário | StockControl</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e6fd9">
+    <link rel="icon" href="assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('tema') || 'escuro'; } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/dados.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body data-tela="usuario_form">
+<div class="layout" data-menu="configuracoes">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="conteudo">
+        <div id="topoContainer"></div>
+
+        <div class="cabecalho-admin">
+            <a href="usuarios.html" class="voltar">&lt; Voltar</a>
+            <h1 id="tituloUsuarioForm">Adicionar usuário</h1>
+        </div>
+
+        <div id="errosUsuario"></div>
+
+        <form id="formUsuario" class="painel form-admin">
+            <label for="nome">Nome</label>
+            <div class="campo-icone"><span>&#128100;</span><input id="nome" name="nome" placeholder="Digite o nome" required></div>
+
+            <label for="email">E-mail</label>
+            <div class="campo-icone"><span>&#9993;&#65039;</span><input type="email" id="email" name="email" placeholder="Digite o E-mail" required></div>
+
+            <label for="telefone">Telefone</label>
+            <div class="campo-icone"><span>&#128222;</span><input type="tel" id="telefone" name="telefone" placeholder="Digite o telefone"></div>
+
+            <label for="cargo">Cargo</label>
+            <div class="campo-icone"><span>&#127991;&#65039;</span>
+                <select id="cargo" name="cargo"></select>
+            </div>
+
+            <label for="senha">Senha <small id="dicaSenhaOpcional" hidden>(deixe em branco para manter)</small></label>
+            <div class="campo-icone"><span>&#128274;</span>
+                <input type="password" id="senha" name="senha" placeholder="Digite a senha" minlength="6" required>
+                <button type="button" class="ver-senha" data-alvo="senha" aria-label="Mostrar senha">&#128065;</button>
+            </div>
+
+            <label for="confirmar">Confirmar senha</label>
+            <div class="campo-icone"><span>&#128274;</span>
+                <input type="password" id="confirmar" name="confirmar" placeholder="Confirme a senha" minlength="6" required>
+                <button type="button" class="ver-senha" data-alvo="confirmar" aria-label="Mostrar senha">&#128065;</button>
+            </div>
+
+            <button type="submit" id="btnSalvarUsuario" class="btn btn-azul">Adicionar</button>
+        </form>
+    </main>
+</div>
+</body>
+</html>

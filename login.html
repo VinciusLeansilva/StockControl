@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | StockControl</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e6fd9">
+    <link rel="icon" href="assets/icons/icon-192.png">
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('tema') || 'escuro'; } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/dados.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="pagina-login" data-tela="login">
+    <form class="card-login" id="formLogin" autocomplete="on">
+        <img src="assets/img/logo.png" alt="StockControl" class="logo-login">
+        <hr>
+
+        <p class="alerta-erro" id="erroLogin" hidden></p>
+
+        <label for="email">Email</label>
+        <div class="campo-icone">
+            <span aria-hidden="true">&#128100;</span>
+            <input type="email" id="email" name="email" placeholder="Digite seu email" required>
+        </div>
+
+        <label for="senha">Senha</label>
+        <div class="campo-icone">
+            <span aria-hidden="true">&#128274;</span>
+            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+            <button type="button" class="ver-senha" data-alvo="senha" aria-label="Mostrar senha">&#128065;</button>
+        </div>
+
+        <div class="linha-login">
+            <label class="check"><input type="checkbox" id="lembrar" name="lembrar"> Lembrar-me</label>
+            <a href="esqueci-senha.html">Esqueceu sua senha?</a>
+        </div>
+
+        <button type="submit" class="btn btn-azul btn-largo">Entrar</button>
+    </form>
+</body>
+</html>
