@@ -8,7 +8,6 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- TELA DE LOGIN -->
     <main id="telaLogin" class="tela-login">
         <div class="caixa-login">
             <h1>📦 StockControl</h1>
@@ -38,8 +37,6 @@
             </div>
         </div>
     </main>
-
-    <!-- SISTEMA PRINCIPAL -->
     <div id="sistema" class="layout escondido">
         <nav id="menuLateral" class="menu-lateral">
             <h2 class="logo" id="btnLogo">📦 StockControl</h2>
@@ -58,7 +55,6 @@
             </header>
 
             <main class="conteudo">
-                <!-- 1. INÍCIO -->
                 <section id="secao-inicio" class="secao">
                     <div class="cabecalho-linha">
                         <h1 id="textoBoasVindas">Bem-vindo!</h1>
@@ -77,8 +73,6 @@
                         <table class="tabela"><thead><tr><th>Data/Hora</th><th>Tipo</th><th>Produto</th><th>Qtd.</th><th>Usuário</th></tr></thead><tbody id="tabelaMovimentacoes"></tbody></table>
                     </div>
                 </section>
-
-                <!-- 2. CADASTROS / PRODUTOS -->
                 <section id="secao-cadastros" class="secao escondido">
                     <div class="cabecalho-linha"><h1>Produtos e Localização</h1><button type="button" id="btnNovoProduto" class="botao azul">+ Novo Produto</button></div>
                     <div class="abas" id="abasProdutos">
@@ -92,8 +86,6 @@
                         <table class="tabela"><thead><tr><th>Produto</th><th>SKU / Barras</th><th>Categoria</th><th>Local no Estoque</th><th>Preço</th><th>Estoque</th><th>Ação</th></tr></thead><tbody id="tabelaProdutos"></tbody></table>
                     </div>
                 </section>
-
-                <!-- 3. VENDAS -->
                 <section id="secao-vendas" class="secao escondido">
                     <h1>Vendas - Novo Pedido</h1>
                     <form id="formVenda" class="caixa grade-form">
@@ -111,23 +103,17 @@
                         <table class="tabela"><thead><tr><th>Nº Pedido</th><th>Destinatário</th><th>Data</th><th>Transportadora</th><th>Status</th></tr></thead><tbody id="tabelaVendas"></tbody></table>
                     </div>
                 </section>
-
-                <!-- 4. SEPARAÇÃO -->
                 <section id="secao-separacao" class="secao escondido">
                     <div class="cabecalho-linha"><h1>Separação de Pedidos</h1><input type="text" id="buscaSeparacao" placeholder="Filtrar nº ou cliente..." style="max-width:260px"></div>
                     <div class="abas" id="abasSeparacao"></div>
                     <div id="listaSeparacao"></div>
                 </section>
-
-                <!-- 5. EXPEDIÇÃO -->
                 <section id="secao-expedicao" class="secao escondido">
                     <h1>Expedição</h1>
                     <div class="caixa">
                         <table class="tabela"><thead><tr><th>Nº Pedido</th><th>Destinatário</th><th>Transportadora</th><th>Volumes</th><th>Status</th><th>Ação</th></tr></thead><tbody id="tabelaExpedicao"></tbody></table>
                     </div>
                 </section>
-
-                <!-- 6. CONFIGURAÇÕES E GERENTE -->
                 <section id="secao-configuracoes" class="secao escondido">
                     <h1>Configurações</h1>
                     <div class="caixa">
@@ -159,8 +145,6 @@
                         </div>
                     </div>
                 </section>
-
-                <!-- 7. SUPORTE -->
                 <section id="secao-suporte" class="secao escondido">
                     <h1>Suporte e Dúvidas</h1>
                     <div class="caixa">
@@ -177,8 +161,6 @@
             </main>
         </div>
     </div>
-
-    <!-- MODAL PRODUTO -->
     <div id="modalProduto" class="fundo-modal escondido">
         <form id="formProduto" class="janela-modal">
             <h2 id="tituloModalProduto">Novo Produto</h2>
@@ -206,8 +188,6 @@
             </div>
         </form>
     </div>
-
-    <!-- MODAL USUÁRIO -->
     <div id="modalUsuario" class="fundo-modal escondido">
         <form id="formUsuario" class="janela-modal">
             <h2 id="tituloModalUsuario">Usuário</h2>

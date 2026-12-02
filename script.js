@@ -1,4 +1,3 @@
-// 1. PERMISSÕES E DADOS DE EXEMPLO
 const PERMISSOES = {
     Gerente:    ['vendas', 'cadastros', 'separacao', 'expedicao', 'suporte', 'admin'],
     Supervisor: ['vendas', 'cadastros', 'separacao', 'expedicao', 'suporte'],
@@ -57,8 +56,6 @@ function criarDadosIniciais() {
         ]
     };
 }
-
-// 2. BANCO NO LOCALSTORAGE E FUNÇÕES AUXILIARES SIMPLES
 let banco = JSON.parse(localStorage.getItem('stockcontrol_db_v2') || 'null');
 if (!banco || !banco.produtos) {
     banco = criarDadosIniciais();
@@ -102,8 +99,6 @@ function mostrarAviso(texto) {
 function registrarMovimentacao(produtoId, tipo, quantidade) {
     banco.movimentacoes.push({ id: gerarId('movimentacoes'), produto_id: produtoId, tipo: tipo, quantidade: quantidade, usuario_id: usuarioAtual ? usuarioAtual.id : null, criado_em: agoraTexto() });
 }
-
-// 3. LOGIN, TEMA E MENU
 if (localStorage.getItem('tema') === 'claro') document.body.classList.add('claro');
 
 function verificarLogin() {
@@ -157,8 +152,6 @@ function irPara(secao) {
     if (secao === 'expedicao') carregarExpedicao();
     if (secao === 'configuracoes') carregarConfiguracoes();
 }
-
-// 4. TELAS DO SISTEMA
 function carregarInicio() {
     pegar('#textoBoasVindas').textContent = 'Bem-vindo, ' + usuarioAtual.nome + '!';
     let somaEstoque = 0, qtdBaixo = 0, pendentes = 0;
@@ -421,8 +414,6 @@ function abrirModalUsuario(id) {
     }
     pegar('#modalUsuario').classList.remove('escondido');
 }
-
-// 5. EVENTOS DE CLIQUE E ENVIO DE FORMULÁRIOS
 document.addEventListener('click', function (evento) {
     const el = evento.target;
     if (el.classList.contains('botao-cargo')) { pegar('#loginEmail').value = el.dataset.email; pegar('#loginSenha').value = '123456'; }
