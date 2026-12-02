@@ -8,198 +8,93 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- ==================== TELA DE LOGIN ==================== -->
     <main id="telaLogin" class="tela-login">
         <article class="card-login">
             <header class="marca-login">
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                    <line x1="12" y1="22.08" x2="12" y2="12"/>
-                </svg>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                 <h1>StockControl</h1>
                 <p>Controle Inteligente de Estoque</p>
             </header>
-
             <form id="formLogin" autocomplete="on">
                 <p id="erroLogin" class="alerta-erro" hidden></p>
-
-                <label>
-                    E-mail
-                    <input type="email" id="loginEmail" name="email" placeholder="Digite seu e-mail" required>
+                <label>E-mail <input type="email" id="loginEmail" name="email" placeholder="Digite seu e-mail" required></label>
+                <label>Senha
+                    <span class="campo-senha"><input type="password" id="loginSenha" name="senha" placeholder="Digite sua senha" required><button type="button" class="btn-icone" data-acao="senha" data-alvo="loginSenha" aria-label="Mostrar senha">👁</button></span>
                 </label>
-
-                <label>
-                    Senha
-                    <span class="campo-senha">
-                        <input type="password" id="loginSenha" name="senha" placeholder="Digite sua senha" required>
-                        <button type="button" class="btn-olho" data-ver-senha="loginSenha" aria-label="Mostrar senha">👁</button>
-                    </span>
-                </label>
-
                 <section class="linha-opcoes">
-                    <label class="check">
-                        <input type="checkbox" id="loginLembrar" name="lembrar"> Lembrar-me
-                    </label>
-                    <details class="ajuda-inline">
-                        <summary>Esqueceu sua senha?</summary>
-                        <p>Procure o <strong>Gerente</strong> em <em>Configurações → Gerenciar Usuários</em>.</p>
-                    </details>
+                    <label class="check"><input type="checkbox" id="loginLembrar"> Lembrar-me</label>
+                    <details class="ajuda-inline"><summary>Esqueceu sua senha?</summary><p>Procure o <strong>Gerente</strong> em <em>Configurações → Usuários</em>.</p></details>
                 </section>
-
                 <button type="submit" class="btn btn-azul btn-largo">Entrar</button>
             </form>
-
             <footer class="demo-acesso">
-                <small>Acesso rápido de demonstração (senha: <code>123456</code>):</small>
+                <small>Acesso rápido demo (senha: <code>123456</code>):</small>
                 <nav class="chips-demo" aria-label="Perfis de teste">
-                    <button type="button" data-demo="gerente@gmail.com">Gerente</button>
-                    <button type="button" data-demo="supervisor@gmail.com">Supervisor</button>
-                    <button type="button" data-demo="estoquista@gmail.com">Estoquista</button>
-                    <button type="button" data-demo="vendedor@gmail.com">Vendedor</button>
-                    <button type="button" data-demo="assistente@gmail.com">Assistente</button>
+                    <button type="button" data-acao="demo" data-email="gerente@gmail.com">Gerente</button>
+                    <button type="button" data-acao="demo" data-email="supervisor@gmail.com">Supervisor</button>
+                    <button type="button" data-acao="demo" data-email="estoquista@gmail.com">Estoquista</button>
+                    <button type="button" data-acao="demo" data-email="vendedor@gmail.com">Vendedor</button>
+                    <button type="button" data-acao="demo" data-email="assistente@gmail.com">Assistente</button>
                 </nav>
             </footer>
         </article>
     </main>
 
-    <!-- ==================== APLICAÇÃO PRINCIPAL ==================== -->
     <section id="app" class="layout" hidden>
         <aside id="sidebar" class="sidebar">
-            <header class="marca-sidebar">
-                <button type="button" class="btn-marca" data-ir="inicio">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                        <line x1="12" y1="22.08" x2="12" y2="12"/>
-                    </svg>
-                    <strong>StockControl</strong>
-                </button>
-            </header>
-
-            <nav id="menuPrincipal" class="menu" aria-label="Navegação principal"></nav>
-
-            <footer class="rodape-sidebar">
-                Grupo: Vitor Pereira, Felipe Ecel, Gustavo G — SENAI
-            </footer>
+            <button type="button" class="btn-marca" data-acao="ir" data-secao="inicio">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                <strong>StockControl</strong>
+            </button>
+            <nav id="menuPrincipal" class="menu" aria-label="Menu principal"></nav>
+            <footer class="rodape-sidebar">Grupo: Vitor Pereira, Felipe Ecel, Gustavo G — SENAI</footer>
         </aside>
 
         <header class="topo">
             <button type="button" id="btnMenuMobile" class="btn-icone mobile-only" aria-label="Abrir menu">☰</button>
-            <strong id="tituloTopo" class="titulo-topo">Painel Inicial</strong>
+            <strong id="tituloTopo">Painel Inicial</strong>
             <section class="acoes-topo">
-                <button type="button" id="btnTemaTopo" class="btn-icone" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌓</button>
+                <button type="button" id="btnTemaTopo" class="btn-icone" title="Alternar tema">🌓</button>
                 <span id="infoUsuario" class="perfil-selo"></span>
             </section>
         </header>
 
         <main class="conteudo">
-            <!-- 1. PAINEL INICIAL -->
             <section data-secao="inicio">
-                <header class="cabecalho-secao">
+                <header class="linha-entre">
                     <h1 id="boasVindas">Bem-vindo!</h1>
-                    <form id="formPesquisaInicio" class="barra-pesquisa">
-                        <input type="search" name="q" placeholder="Pesquisar produto ou pedido..." aria-label="Pesquisar">
-                        <button type="submit" class="btn btn-azul">Pesquisar</button>
-                    </form>
+                    <form id="formPesquisaInicio" class="barra-pesquisa"><input type="search" name="q" placeholder="Pesquisar produto ou pedido..."><button type="submit" class="btn btn-azul">Pesquisar</button></form>
                 </header>
-
-                <section class="cards" aria-label="Resumo do estoque">
-                    <article class="card-kpi">
-                        <span class="kpi-icone azul" aria-hidden="true">📦</span>
-                        <section>
-                            <h2>Itens em estoque</h2>
-                            <strong id="numTotalItens" class="kpi-valor azul">0</strong>
-                            <small id="seloTotalProdutos" class="selo selo-azul">0 produtos</small>
-                        </section>
-                    </article>
-
-                    <article class="card-kpi clicavel" id="cardBaixoEstoque" tabindex="0" role="button">
-                        <span class="kpi-icone laranja" aria-hidden="true">⚠️</span>
-                        <section>
-                            <h2>Estoque baixo</h2>
-                            <strong id="numBaixoEstoque" class="kpi-valor laranja">0</strong>
-                            <small class="selo selo-laranja">estoque ≤ mínimo</small>
-                        </section>
-                    </article>
-
-                    <article class="card-kpi">
-                        <span class="kpi-icone verde" aria-hidden="true">🚚</span>
-                        <section>
-                            <h2>Pedidos ativos</h2>
-                            <strong id="numPedidosAtivos" class="kpi-valor verde">0</strong>
-                            <small class="selo selo-verde">separação / expedição</small>
-                        </section>
-                    </article>
+                <section class="cards">
+                    <article class="card-kpi"><span class="kpi-icone azul">📦</span><section><h2>Itens em estoque</h2><strong id="numTotalItens" class="kpi-valor azul">0</strong><small id="seloTotalProdutos" class="selo selo-azul">0 produtos</small></section></article>
+                    <article class="card-kpi clicavel" id="cardBaixoEstoque" tabindex="0" role="button"><span class="kpi-icone laranja">⚠️</span><section><h2>Estoque baixo</h2><strong id="numBaixoEstoque" class="kpi-valor laranja">0</strong><small class="selo selo-laranja">estoque ≤ mínimo</small></section></article>
+                    <article class="card-kpi"><span class="kpi-icone verde">🚚</span><section><h2>Pedidos ativos</h2><strong id="numPedidosAtivos" class="kpi-valor verde">0</strong><small class="selo selo-verde">separação / expedição</small></section></article>
                 </section>
-
                 <article class="painel">
                     <h2>Últimas movimentações</h2>
-                    <section class="tabela-wrap">
-                        <table class="tabela">
-                            <thead>
-                                <tr>
-                                    <th>Data/Hora</th>
-                                    <th>Tipo</th>
-                                    <th>Produto</th>
-                                    <th>Quantidade</th>
-                                    <th>Usuário</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbMovimentacoes"></tbody>
-                        </table>
-                    </section>
+                    <table class="tabela"><thead><tr><th>Data/Hora</th><th>Tipo</th><th>Produto</th><th>Quantidade</th><th>Usuário</th></tr></thead><tbody id="tbMovimentacoes"></tbody></table>
                 </article>
             </section>
 
-            <!-- 2. CADASTROS / PRODUTOS / LOCALIZAÇÃO -->
             <section data-secao="cadastros" hidden>
-                <header class="cabecalho-secao">
-                    <h1>Produtos e Endereçamento</h1>
-                    <button type="button" id="btnNovoProduto" class="btn btn-azul">+ Novo Produto</button>
-                </header>
-
-                <nav id="abasProdutos" class="abas" aria-label="Filtros de produtos">
-                    <button type="button" data-aba-prod="publicado" class="ativo">Publicados</button>
-                    <button type="button" data-aba-prod="rascunho">Rascunhos</button>
-                    <button type="button" data-aba-prod="baixo">Estoque Baixo</button>
-                    <button type="button" data-aba-prod="local">Localizar no Estoque</button>
+                <header class="linha-entre"><h1>Produtos e Endereçamento</h1><button type="button" id="btnNovoProduto" class="btn btn-azul">+ Novo Produto</button></header>
+                <nav id="abasProdutos" class="abas">
+                    <button type="button" data-acao="aba-prod" data-aba="publicado" class="ativo">Publicados</button>
+                    <button type="button" data-acao="aba-prod" data-aba="rascunho">Rascunhos</button>
+                    <button type="button" data-acao="aba-prod" data-aba="baixo">Estoque Baixo</button>
+                    <button type="button" data-acao="aba-prod" data-aba="local">Localizar no Estoque</button>
                 </nav>
-
-                <search class="barra-pesquisa">
-                    <input type="search" id="buscaProduto" placeholder="Buscar por nome, SKU, código de barras ou corredor/caixa...">
-                </search>
-
+                <search class="barra-pesquisa"><input type="search" id="buscaProduto" placeholder="Buscar por nome, SKU, código de barras ou corredor/caixa..."></search>
                 <article class="painel">
-                    <section class="tabela-wrap">
-                        <table class="tabela">
-                            <thead>
-                                <tr>
-                                    <th>Produto</th>
-                                    <th>SKU / Cód. Barras</th>
-                                    <th>Categoria</th>
-                                    <th>Localização</th>
-                                    <th>Preço</th>
-                                    <th>Estoque</th>
-                                    <th>Ação</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbProdutos"></tbody>
-                        </table>
-                    </section>
+                    <table class="tabela"><thead><tr><th>Produto</th><th>SKU / Barras</th><th>Categoria</th><th>Localização</th><th>Preço</th><th>Estoque</th><th>Ação</th></tr></thead><tbody id="tbProdutos"></tbody></table>
                 </article>
             </section>
 
-            <!-- 3. VENDAS -->
             <section data-secao="vendas" hidden>
-                <header class="cabecalho-secao">
-                    <h1>Vendas — Pedidos</h1>
-                </header>
-
+                <h1>Vendas — Pedidos</h1>
                 <form id="formVenda" class="painel grade-form">
                     <h2>Novo pedido</h2>
                     <p id="errosVenda" class="alerta-erro coluna-cheia" hidden></p>
-
                     <label>Nº do pedido <input name="numero" required placeholder="Ex.: 1390"></label>
                     <label>Destinatário <input name="destinatario" required placeholder="Cliente ou empresa"></label>
                     <label>Transportadora <input name="transportadora" value="Correio" required></label>
@@ -208,197 +103,77 @@
                     <label>Quantidade <input type="number" name="quantidade" min="1" value="1" required></label>
                     <button type="submit" class="btn btn-azul">Criar pedido</button>
                 </form>
-
                 <article class="painel">
                     <h2>Histórico de pedidos</h2>
-                    <section class="tabela-wrap">
-                        <table class="tabela">
-                            <thead>
-                                <tr>
-                                    <th>Nº Pedido</th>
-                                    <th>Destinatário</th>
-                                    <th>Data</th>
-                                    <th>Transportadora</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbVendas"></tbody>
-                        </table>
-                    </section>
+                    <table class="tabela"><thead><tr><th>Nº Pedido</th><th>Destinatário</th><th>Data</th><th>Transportadora</th><th>Status</th></tr></thead><tbody id="tbVendas"></tbody></table>
                 </article>
             </section>
 
-            <!-- 4. SEPARAÇÃO E NOTA -->
             <section data-secao="separacao" hidden>
-                <header class="cabecalho-secao">
-                    <h1>Separação e Conferência</h1>
-                    <input type="search" id="buscaSeparacao" class="input-curto" placeholder="Filtrar nº ou cliente...">
-                </header>
-
-                <nav id="abasSeparacao" class="abas" aria-label="Etapas de separação"></nav>
-
+                <header class="linha-entre"><h1>Separação e Conferência</h1><input type="search" id="buscaSeparacao" class="input-curto" placeholder="Filtrar nº ou cliente..."></header>
+                <nav id="abasSeparacao" class="abas"></nav>
                 <section id="listaSeparacao" class="pilha"></section>
             </section>
 
-            <!-- 5. EXPEDIÇÃO -->
             <section data-secao="expedicao" hidden>
-                <header class="cabecalho-secao">
-                    <h1>Expedição 🚚</h1>
-                </header>
-
+                <h1>Expedição 🚚</h1>
                 <article class="painel">
-                    <section class="tabela-wrap">
-                        <table class="tabela">
-                            <thead>
-                                <tr>
-                                    <th>Nº Pedido</th>
-                                    <th>Destinatário</th>
-                                    <th>Transportadora</th>
-                                    <th>Volumes</th>
-                                    <th>Status</th>
-                                    <th>Ação</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbExpedicao"></tbody>
-                        </table>
-                    </section>
+                    <table class="tabela"><thead><tr><th>Nº Pedido</th><th>Destinatário</th><th>Transportadora</th><th>Volumes</th><th>Status</th><th>Ação</th></tr></thead><tbody id="tbExpedicao"></tbody></table>
                 </article>
             </section>
 
-            <!-- 6. CONFIGURAÇÕES E ADMINISTRAÇÃO -->
             <section data-secao="configuracoes" hidden>
-                <header class="cabecalho-secao">
-                    <h1>Configurações ⚙️</h1>
-                </header>
+                <h1>Configurações ⚙️</h1>
+                <article class="painel">
+                    <h2>Aparência e Meu Perfil</h2>
+                    <label class="linha-tema"><span>Tema Escuro ativado</span><input type="checkbox" id="chkTema" class="interruptor"></label>
+                    <hr>
+                    <form id="formNome" class="linha-form"><label>Meu nome <input id="perfilNome" name="nome" required></label><button type="submit" class="btn btn-contorno">Salvar nome</button></form>
+                    <form id="formSenha" class="linha-form">
+                        <label>Senha atual <input type="password" name="atual" required></label>
+                        <label>Nova senha <input type="password" name="nova" minlength="6" required></label>
+                        <label>Confirmar <input type="password" name="confirmar" minlength="6" required></label>
+                        <button type="submit" class="btn btn-contorno">Alterar senha</button>
+                    </form>
+                    <hr>
+                    <section class="linha-entre"><span>Restaurar banco local para os dados originais de demonstração:</span><button type="button" id="btnResetarBanco" class="btn btn-vermelho">Restaurar dados demo</button></section>
+                </article>
 
-                <section class="pilha">
+                <section id="blocoAdmin" hidden>
                     <article class="painel">
-                        <h2>Aparência e Meu Perfil</h2>
-
-                        <label class="linha-tema">
-                            <span>Tema Escuro ativado</span>
-                            <input type="checkbox" id="chkTema" class="interruptor">
-                        </label>
-
-                        <hr>
-
-                        <form id="formNome" class="linha-form">
-                            <label>Meu nome <input id="perfilNome" name="nome" required></label>
-                            <button type="submit" class="btn btn-contorno">Salvar nome</button>
-                        </form>
-
-                        <form id="formSenha" class="linha-form">
-                            <label>Senha atual <input type="password" name="atual" required></label>
-                            <label>Nova senha <input type="password" name="nova" minlength="6" required></label>
-                            <label>Confirmar <input type="password" name="confirmar" minlength="6" required></label>
-                            <button type="submit" class="btn btn-contorno">Alterar senha</button>
-                        </form>
-
-                        <hr>
-
-                        <section class="linha-entre">
-                            <span>Restaurar banco local para os dados originais de demonstração:</span>
-                            <button type="button" id="btnResetarBanco" class="btn btn-vermelho">Restaurar dados demo</button>
-                        </section>
+                        <header class="linha-entre"><h2>Gerenciar Usuários (Gerente)</h2><button type="button" id="btnNovoUsuario" class="btn btn-azul">+ Adicionar Usuário</button></header>
+                        <table class="tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Cargo</th><th>Ações</th></tr></thead><tbody id="tbUsuarios"></tbody></table>
                     </article>
-
-                    <!-- Área restrita ao Gerente -->
-                    <section id="blocoAdmin" class="pilha" hidden>
-                        <article class="painel">
-                            <header class="linha-entre">
-                                <h2>Gerenciar Usuários (Gerente)</h2>
-                                <button type="button" id="btnNovoUsuario" class="btn btn-azul">+ Adicionar Usuário</button>
-                            </header>
-                            <section class="tabela-wrap">
-                                <table class="tabela">
-                                    <thead>
-                                        <tr>
-                                            <th>Nome</th>
-                                            <th>E-mail</th>
-                                            <th>Telefone</th>
-                                            <th>Cargo</th>
-                                            <th>Ações</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tbUsuarios"></tbody>
-                                </table>
-                            </section>
-                        </article>
-
-                        <article class="painel">
-                            <h2>Categorias de Produtos</h2>
-                            <form id="formCategoria" class="barra-pesquisa">
-                                <input name="nome" placeholder="Nome da nova categoria..." required>
-                                <button type="submit" class="btn btn-verde">Adicionar</button>
-                            </form>
-                            <ul id="listaCategorias" class="lista-tags"></ul>
-                        </article>
-
-                        <article class="painel">
-                            <h2>Histórico de Acessos</h2>
-                            <section class="tabela-wrap">
-                                <table class="tabela">
-                                    <thead>
-                                        <tr>
-                                            <th>Nome</th>
-                                            <th>Cargo</th>
-                                            <th>Data / Hora</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tbHistorico"></tbody>
-                                </table>
-                            </section>
-                        </article>
-                    </section>
+                    <article class="painel">
+                        <h2>Categorias de Produtos</h2>
+                        <form id="formCategoria" class="barra-pesquisa"><input name="nome" placeholder="Nome da nova categoria..." required><button type="submit" class="btn btn-verde">Adicionar</button></form>
+                        <ul id="listaCategorias" class="lista-tags"></ul>
+                    </article>
+                    <article class="painel">
+                        <h2>Histórico de Acessos</h2>
+                        <table class="tabela"><thead><tr><th>Nome</th><th>Cargo</th><th>Data / Hora</th></tr></thead><tbody id="tbHistorico"></tbody></table>
+                    </article>
                 </section>
             </section>
 
-            <!-- 7. SUPORTE -->
             <section data-secao="suporte" hidden>
-                <header class="cabecalho-secao">
-                    <h1>Suporte e Perguntas Frequentes 💬</h1>
-                </header>
-
+                <h1>Suporte e Perguntas Frequentes 💬</h1>
                 <article class="painel faq">
-                    <details open>
-                        <summary>Como cadastro ou edito um produto?</summary>
-                        <p>Acesse <strong>Cadastros → + Novo Produto</strong> (ou clique em <strong>Editar</strong> na tabela). Você pode publicar imediatamente ou salvar como rascunho. Alterações de saldo geram movimentações automáticas.</p>
-                    </details>
-                    <details>
-                        <summary>Como funciona o fluxo de pedidos?</summary>
-                        <p>1. Em <strong>Vendas</strong>, crie o pedido.<br>
-                           2. Em <strong>Separação</strong>, expanda o pedido e clique em <strong>Separar pedido</strong> (baixa o estoque automaticamente).<br>
-                           3. Informe a quantidade de <strong>Volumes</strong> para liberá-lo como <em>pronto para envio</em>.<br>
-                           4. Em <strong>Expedição</strong>, clique em <strong>Marcar como enviado</strong>.</p>
-                    </details>
-                    <details>
-                        <summary>Como localizo rapidamente o corredor/caixa de um item?</summary>
-                        <p>Em <strong>Cadastros</strong>, use a aba <strong>Localizar no Estoque</strong> ou pesquise pelo SKU, código de barras ou endereço.</p>
-                    </details>
-                    <details>
-                        <summary>Esqueci minha senha, como recuperar?</summary>
-                        <p>Solicite ao <strong>Gerente</strong> a redefinição em <strong>Configurações → Gerenciar Usuários → Editar</strong>.</p>
-                    </details>
-
-                    <footer class="contato-rodape">
-                        <strong>Contato da equipe:</strong> Vitor Pereira, Felipe Ecel, Gustavo G — SENAI, Técnico em Informática.
-                    </footer>
+                    <details open><summary>Como cadastro ou edito um produto?</summary><p>Acesse <strong>Cadastros → + Novo Produto</strong> ou clique em <strong>Editar</strong>. Alterações de saldo geram movimentações automáticas.</p></details>
+                    <details><summary>Como funciona o fluxo de pedidos?</summary><p>1. Crie em <strong>Vendas</strong> → 2. Em <strong>Separação</strong>, baixe o estoque em <strong>Separar pedido</strong> e informe os <strong>Volumes</strong> → 3. Despache em <strong>Expedição</strong>.</p></details>
+                    <details><summary>Como localizo o corredor/caixa de um item?</summary><p>Em <strong>Cadastros</strong>, use a aba <strong>Localizar no Estoque</strong> ou pesquise por SKU, código de barras ou endereço.</p></details>
+                    <details><summary>Esqueci minha senha, como recuperar?</summary><p>Solicite ao <strong>Gerente</strong> em <strong>Configurações → Gerenciar Usuários → Editar</strong>.</p></details>
+                    <footer class="contato-rodape"><strong>Contato:</strong> Vitor Pereira, Felipe Ecel, Gustavo G — SENAI, Técnico em Informática.</footer>
                 </article>
             </section>
         </main>
     </section>
 
-    <!-- ==================== MODAL: PRODUTO ==================== -->
     <dialog id="modalProduto" class="modal modal-largo">
         <form id="formProduto">
-            <header class="linha-entre">
-                <h2 id="tituloModalProduto">Novo Produto</h2>
-                <button type="button" class="btn-fechar" data-fechar-modal aria-label="Fechar">×</button>
-            </header>
-
+            <header class="linha-entre"><h2 id="tituloModalProduto">Novo Produto</h2><button type="button" class="btn-fechar" data-acao="fechar">×</button></header>
             <p id="errosProduto" class="alerta-erro" hidden></p>
             <input type="hidden" name="id">
-
             <section class="grade-form">
                 <label class="coluna-2">Nome do produto * <input name="nome" required></label>
                 <label>SKU * <input name="sku" required></label>
@@ -406,76 +181,49 @@
                 <label>Preço (R$) * <input name="preco" inputmode="decimal" required placeholder="0,00"></label>
                 <label>Estoque atual <input type="number" name="estoque" min="0" value="0"></label>
                 <label>Estoque mínimo <input type="number" name="estoque_minimo" min="0" value="5"></label>
-                <label>Localização no estoque <input name="localizacao" placeholder="Ex.: Matriz - A21 Caixa 5"></label>
+                <label>Localização <input name="localizacao" placeholder="Ex.: Matriz - A21 Caixa 5"></label>
                 <label>Código de barras <input name="cod_barras"></label>
                 <label>Fornecedor <input name="fornecedor"></label>
-                <label>Plataforma <input name="plataforma" placeholder="Ex.: Mercado Livre"></label>
+                <label>Plataforma <input name="plataforma"></label>
                 <label>Data promoção <input type="date" name="promo_dia"></label>
-                <label>Preço promoção <input name="promo_preco" inputmode="decimal" placeholder="Opcional"></label>
-                <label>Foto do produto <input type="file" id="campoImagem" accept="image/jpeg,image/png,image/webp"></label>
-
-                <figure id="boxPreview" class="preview-img" hidden>
-                    <img id="previewImagem" alt="Pré-visualização do produto">
-                    <button type="button" id="btnRemoverImg" class="btn btn-cinza btn-pequeno">Remover foto</button>
-                </figure>
-
+                <label>Preço promoção <input name="promo_preco" inputmode="decimal"></label>
+                <label>Foto <input type="file" id="campoImagem" accept="image/jpeg,image/png,image/webp"></label>
+                <figure id="boxPreview" class="preview-img" hidden><img id="previewImagem" alt="Preview"><button type="button" id="btnRemoverImg" class="btn btn-cinza btn-pequeno">Remover</button></figure>
                 <label class="coluna-cheia">Breve descrição <textarea name="breve_descricao" rows="2"></textarea></label>
-                <label class="coluna-cheia">Descrição técnica <textarea name="descricao" rows="4" placeholder="Uma característica por linha"></textarea></label>
+                <label class="coluna-cheia">Descrição técnica <textarea name="descricao" rows="3"></textarea></label>
             </section>
-
             <footer class="acoes-modal">
                 <button type="submit" data-status="publicado" class="btn btn-azul">Salvar e Publicar</button>
                 <button type="submit" data-status="rascunho" class="btn btn-cinza">Salvar Rascunho</button>
                 <button type="button" id="btnExcluirProduto" class="btn btn-vermelho" hidden>Excluir</button>
-                <button type="button" class="btn btn-contorno" data-fechar-modal>Cancelar</button>
+                <button type="button" class="btn btn-contorno" data-acao="fechar">Cancelar</button>
             </footer>
         </form>
     </dialog>
 
-    <!-- ==================== MODAL: USUÁRIO (GERENTE) ==================== -->
     <dialog id="modalUsuario" class="modal">
         <form id="formUsuario">
-            <header class="linha-entre">
-                <h2 id="tituloModalUsuario">Adicionar Usuário</h2>
-                <button type="button" class="btn-fechar" data-fechar-modal aria-label="Fechar">×</button>
-            </header>
-
+            <header class="linha-entre"><h2 id="tituloModalUsuario">Adicionar Usuário</h2><button type="button" class="btn-fechar" data-acao="fechar">×</button></header>
             <p id="errosUsuario" class="alerta-erro" hidden></p>
             <input type="hidden" name="id">
-
-            <section class="pilha-campos">
+            <section class="pilha">
                 <label>Nome * <input name="nome" required></label>
                 <label>E-mail * <input type="email" name="email" required></label>
-                <label>Telefone <input type="tel" name="telefone" placeholder="(47) 99999-0000"></label>
+                <label>Telefone <input type="tel" name="telefone"></label>
                 <label>Cargo * <select name="cargo" required></select></label>
-                <label>
-                    <span>Senha <small id="dicaSenhaUsuario" hidden>(em branco mantém a atual)</small></span>
-                    <span class="campo-senha">
-                        <input type="password" id="usuSenha" name="senha" minlength="6">
-                        <button type="button" class="btn-olho" data-ver-senha="usuSenha" aria-label="Mostrar senha">👁</button>
-                    </span>
-                </label>
+                <label><span>Senha <small id="dicaSenhaUsuario" hidden>(em branco mantém)</small></span><span class="campo-senha"><input type="password" id="usuSenha" name="senha" minlength="6"><button type="button" class="btn-icone" data-acao="senha" data-alvo="usuSenha">👁</button></span></label>
                 <label>Confirmar senha <input type="password" name="confirmar" minlength="6"></label>
             </section>
-
-            <footer class="acoes-modal">
-                <button type="submit" class="btn btn-azul">Salvar</button>
-                <button type="button" class="btn btn-contorno" data-fechar-modal>Cancelar</button>
-            </footer>
+            <footer class="acoes-modal"><button type="submit" class="btn btn-azul">Salvar</button><button type="button" class="btn btn-contorno" data-acao="fechar">Cancelar</button></footer>
         </form>
     </dialog>
 
-    <!-- ==================== MODAL: CONFIRMAÇÃO ==================== -->
     <dialog id="modalConfirmar" class="modal modal-curto">
         <h3>Confirmar ação</h3>
         <p id="textoConfirmar"></p>
-        <footer class="acoes-modal">
-            <button type="button" id="btnConfirmarSim" class="btn btn-verde">Confirmar</button>
-            <button type="button" class="btn btn-vermelho" data-fechar-modal>Cancelar</button>
-        </footer>
+        <footer class="acoes-modal"><button type="button" id="btnConfirmarSim" class="btn btn-verde">Confirmar</button><button type="button" class="btn btn-vermelho" data-acao="fechar">Cancelar</button></footer>
     </dialog>
 
-    <!-- ==================== NOTIFICAÇÕES TOAST ==================== -->
     <aside id="toastContainer" class="toasts" aria-live="polite"></aside>
 </body>
 </html>

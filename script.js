@@ -1,4 +1,4 @@
-/* ==================== 1. CONSTANTES E DADOS INICIAIS ==================== */
+/* 1. CONSTANTES E SEMENTE DO BANCO */
 const CHAVE_BANCO = 'stockcontrol_db_v2';
 const CHAVE_SESSAO = 'stockcontrol_usuario';
 const CHAVE_TEMA = 'tema';
@@ -11,30 +11,17 @@ const PERMISSOES = {
     Assistente: ['separacao', 'expedicao', 'suporte']
 };
 
-const STATUS_PEDIDO = {
-    em_separacao: 'aguardando separação',
-    separado:     'separado',
-    pronto_envio: 'pronto para envio',
-    enviado:      'enviado'
-};
-
-const TITULOS = {
-    inicio:        'Painel Inicial',
-    vendas:        'Vendas',
-    cadastros:     'Produtos e Estoque',
-    separacao:     'Separação de Pedidos',
-    expedicao:     'Expedição',
-    configuracoes: 'Configurações',
-    suporte:       'Suporte'
-};
+const STATUS_PEDIDO = { em_separacao: 'aguardando separação', separado: 'separado', pronto_envio: 'pronto para envio', enviado: 'enviado' };
+const TITULOS = { inicio: 'Painel Inicial', vendas: 'Vendas', cadastros: 'Produtos e Estoque', separacao: 'Separação', expedicao: 'Expedição', configuracoes: 'Configurações', suporte: 'Suporte' };
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
 function dadosIniciais() {
-    const agora = Date.now();
-    const hora = 3600 * 1000;
-    const hoje = new Date().toISOString().slice(0, 10);
+    const agora = Date.now(), h = 3600000, hoje = new Date().toISOString().slice(0, 10);
+    const prod = (id, nome, sku, preco, estoque, estoque_minimo, cod_barras, fornecedor, plataforma, localizacao, categoria_id, breve_descricao, status = 'publicado', descricao = '') => ({
+        id, nome, sku, preco, estoque, estoque_minimo, promo_dia: '', promo_preco: null, cod_barras, fornecedor, plataforma, breve_descricao, descricao, localizacao, imagem: '', categoria_id, status
+    });
 
     return {
         seq: { usuarios: 5, categorias: 6, produtos: 7, movimentacoes: 5, pedidos: 2, pedido_itens: 2, historico: 5 },
@@ -45,153 +32,102 @@ function dadosIniciais() {
             { id: 4, nome: 'João',    email: 'supervisor@gmail.com', telefone: '(47) 99999-0004', senha: '123456', cargo: 'Supervisor' },
             { id: 5, nome: 'Maria',   email: 'vendedor@gmail.com',   telefone: '(47) 99999-0005', senha: '123456', cargo: 'Vendedor' }
         ],
-        historico_login: [
-            { id: 1, usuario_id: 1, logou_em: `${hoje}T14:23:00` },
-            { id: 2, usuario_id: 2, logou_em: `${hoje}T12:45:00` },
-            { id: 3, usuario_id: 3, logou_em: `${hoje}T10:20:00` },
-            { id: 4, usuario_id: 4, logou_em: `${hoje}T09:06:00` },
-            { id: 5, usuario_id: 5, logou_em: `${hoje}T08:06:00` }
-        ],
-        categorias: [
-            { id: 1, nome: 'Dispositivos e Wearables' },
-            { id: 2, nome: 'Periféricos e Acessórios' },
-            { id: 3, nome: 'Componentes e Peças' },
-            { id: 4, nome: 'Casa Inteligente' },
-            { id: 5, nome: 'Serviços especializados' },
-            { id: 6, nome: 'Máquina de lavar' }
-        ],
+        historico_login: ['14:23', '12:45', '10:20', '09:06', '08:06'].map((hora, i) => ({ id: i + 1, usuario_id: i + 1, logou_em: `${hoje}T${hora}:00` })),
+        categorias: ['Dispositivos e Wearables', 'Periféricos e Acessórios', 'Componentes e Peças', 'Casa Inteligente', 'Serviços especializados', 'Máquina de lavar'].map((nome, i) => ({ id: i + 1, nome })),
         produtos: [
-            { id: 1, nome: 'Tampa Móvel de Vidro da Lavadora Brastemp', sku: 'W11225557', preco: 287.99, estoque: 36, estoque_minimo: 5, promo_dia: '', promo_preco: null, cod_barras: '7891129255571', fornecedor: 'Whirlpool S.A.', plataforma: 'Mercado Livre', breve_descricao: 'Tampa móvel superior temperada para reposição.', descricao: 'Marca: Brastemp / Whirlpool\nModelos: BWK12A, BWK13A, BWK14A', localizacao: 'Matriz - A 21 Caixa 5 / Filial C22', imagem: '', categoria_id: 6, status: 'publicado' },
-            { id: 2, nome: 'Filtro Secadora Brastemp', sku: '326043145', preco: 64.90, estoque: 12, estoque_minimo: 5, promo_dia: '', promo_preco: null, cod_barras: '7891129000011', fornecedor: 'Whirlpool S.A.', plataforma: 'Mercado Livre', breve_descricao: 'Filtro de fiapos para secadoras.', descricao: '', localizacao: 'Matriz - B 03 Caixa 2', imagem: '', categoria_id: 3, status: 'publicado' },
-            { id: 3, nome: 'Válvula Lavadora Brastemp', sku: 'W11245250', preco: 49.99, estoque: 3, estoque_minimo: 5, promo_dia: '', promo_preco: null, cod_barras: '7891129000028', fornecedor: 'Whirlpool S.A.', plataforma: 'Shopee', breve_descricao: 'Válvula de entrada de água.', descricao: '', localizacao: 'Matriz - B 07 Caixa 1', imagem: '', categoria_id: 6, status: 'publicado' },
-            { id: 4, nome: 'Tampa Brastemp Bwg11', sku: 'W10512610', preco: 239.90, estoque: 8, estoque_minimo: 5, promo_dia: '', promo_preco: null, cod_barras: '7891129000035', fornecedor: 'Whirlpool S.A.', plataforma: 'Mercado Livre', breve_descricao: 'Tampa para lavadora modelo BWG11.', descricao: '', localizacao: 'Filial - C 22', imagem: '', categoria_id: 6, status: 'publicado' },
-            { id: 5, nome: 'Teclado Mecânico RGB', sku: 'TEC-RGB-01', preco: 349.90, estoque: 50, estoque_minimo: 10, promo_dia: '', promo_preco: null, cod_barras: '7890000000011', fornecedor: 'TechParts Ltda', plataforma: 'Loja própria', breve_descricao: 'Teclado mecânico RGB.', descricao: '', localizacao: 'Matriz - D 01', imagem: '', categoria_id: 2, status: 'publicado' },
-            { id: 6, nome: 'Mouse Gamer Pro', sku: 'MOU-PRO-01', preco: 159.90, estoque: 4, estoque_minimo: 10, promo_dia: '', promo_preco: null, cod_barras: '7890000000028', fornecedor: 'TechParts Ltda', plataforma: 'Loja própria', breve_descricao: 'Mouse gamer 16000 DPI.', descricao: '', localizacao: 'Matriz - D 02', imagem: '', categoria_id: 2, status: 'publicado' },
-            { id: 7, nome: 'Headset Bluetooth', sku: 'HEA-BT-01', preco: 219.90, estoque: 2, estoque_minimo: 5, promo_dia: '', promo_preco: null, cod_barras: '7890000000035', fornecedor: 'TechParts Ltda', plataforma: 'Amazon', breve_descricao: 'Headset sem fio com microfone.', descricao: '', localizacao: 'Matriz - D 03', imagem: '', categoria_id: 1, status: 'rascunho' }
+            prod(1, 'Tampa Móvel de Vidro da Lavadora Brastemp', 'W11225557', 287.99, 36, 5, '7891129255571', 'Whirlpool S.A.', 'Mercado Livre', 'Matriz - A 21 Caixa 5 / Filial C22', 6, 'Tampa móvel superior temperada.', 'publicado', 'Marca: Brastemp\nModelos: BWK12A, BWK13A, BWK14A'),
+            prod(2, 'Filtro Secadora Brastemp', '326043145', 64.90, 12, 5, '7891129000011', 'Whirlpool S.A.', 'Mercado Livre', 'Matriz - B 03 Caixa 2', 3, 'Filtro de fiapos para secadoras.'),
+            prod(3, 'Válvula Lavadora Brastemp', 'W11245250', 49.99, 3, 5, '7891129000028', 'Whirlpool S.A.', 'Shopee', 'Matriz - B 07 Caixa 1', 6, 'Válvula de entrada de água.'),
+            prod(4, 'Tampa Brastemp Bwg11', 'W10512610', 239.90, 8, 5, '7891129000035', 'Whirlpool S.A.', 'Mercado Livre', 'Filial - C 22', 6, 'Tampa para modelo BWG11.'),
+            prod(5, 'Teclado Mecânico RGB', 'TEC-RGB-01', 349.90, 50, 10, '7890000000011', 'TechParts Ltda', 'Loja própria', 'Matriz - D 01', 2, 'Teclado mecânico RGB.'),
+            prod(6, 'Mouse Gamer Pro', 'MOU-PRO-01', 159.90, 4, 10, '7890000000028', 'TechParts Ltda', 'Loja própria', 'Matriz - D 02', 2, 'Mouse gamer 16000 DPI.'),
+            prod(7, 'Headset Bluetooth', 'HEA-BT-01', 219.90, 2, 5, '7890000000035', 'TechParts Ltda', 'Amazon', 'Matriz - D 03', 1, 'Headset sem fio com microfone.', 'rascunho')
         ],
         movimentacoes: [
-            { id: 1, produto_id: 5, tipo: 'entrada', quantidade: 50, usuario_id: 3, criado_em: new Date(agora - 1 * hora).toISOString() },
-            { id: 2, produto_id: 6, tipo: 'saida',   quantidade: 15, usuario_id: 3, criado_em: new Date(agora - 2 * hora).toISOString() },
-            { id: 3, produto_id: 1, tipo: 'entrada', quantidade: 20, usuario_id: 4, criado_em: new Date(agora - 3 * hora).toISOString() },
-            { id: 4, produto_id: 7, tipo: 'saida',   quantidade: 10, usuario_id: 5, criado_em: new Date(agora - 24 * hora).toISOString() },
-            { id: 5, produto_id: 4, tipo: 'entrada', quantidade: 5,  usuario_id: 3, criado_em: new Date(agora - 24 * hora).toISOString() }
-        ],
+            [1, 5, 'entrada', 50, 3, 1], [2, 6, 'saida', 15, 3, 2], [3, 1, 'entrada', 20, 4, 3], [4, 7, 'saida', 10, 5, 24], [5, 4, 'entrada', 5, 3, 24]
+        ].map(([id, produto_id, tipo, quantidade, usuario_id, horas]) => ({ id, produto_id, tipo, quantidade, usuario_id, criado_em: new Date(agora - horas * h).toISOString() })),
         pedidos: [
-            { id: 1, numero: '1385', destinatario: 'Havan.SA', transportadora: 'Correio', data_emissao: '2026-05-29', volumes: null, status: 'em_separacao', criado_em: new Date(agora - 3 * hora).toISOString() },
-            { id: 2, numero: '1351', destinatario: 'Havan.SA', transportadora: 'Correio', data_emissao: '2026-06-09', volumes: null, status: 'em_separacao', criado_em: new Date(agora - 1 * hora).toISOString() }
+            { id: 1, numero: '1385', destinatario: 'Havan.SA', transportadora: 'Correio', data_emissao: '2026-05-29', volumes: null, status: 'em_separacao', criado_em: new Date(agora - 3 * h).toISOString() },
+            { id: 2, numero: '1351', destinatario: 'Havan.SA', transportadora: 'Correio', data_emissao: '2026-06-09', volumes: null, status: 'em_separacao', criado_em: new Date(agora - h).toISOString() }
         ],
-        pedido_itens: [
-            { id: 1, pedido_id: 1, produto_id: 1, quantidade: 15 },
-            { id: 2, pedido_id: 2, produto_id: 1, quantidade: 10 }
-        ]
+        pedido_itens: [{ id: 1, pedido_id: 1, produto_id: 1, quantidade: 15 }, { id: 2, pedido_id: 2, produto_id: 1, quantidade: 10 }]
     };
 }
 
-/* ==================== 2. ESTADO E PERSISTÊNCIA ==================== */
-let db = carregarBanco();
-let sessao = carregarJSON(CHAVE_SESSAO);
-let secaoAtiva = 'inicio';
-let abaProduto = 'publicado';
-let abaSeparacao = 'em_separacao';
-let imagemProdutoTemp = '';
-let acaoConfirmada = null;
+/* 2. ESTADO, PERSISTÊNCIA E UTILITÁRIOS */
+const lerJSON = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+let db = lerJSON(CHAVE_BANCO);
+if (!db?.produtos) { db = dadosIniciais(); localStorage.setItem(CHAVE_BANCO, JSON.stringify(db)); }
 
-function carregarJSON(chave) {
-    try { return JSON.parse(localStorage.getItem(chave)); } catch { return null; }
-}
+let sessao = lerJSON(CHAVE_SESSAO);
+let abaProduto = 'publicado', abaSeparacao = 'em_separacao', imgTemp = '', acaoConfirmada = null;
 
-function carregarBanco() {
-    const salvo = carregarJSON(CHAVE_BANCO);
-    if (salvo && Array.isArray(salvo.produtos)) return salvo;
-    const inicial = dadosIniciais();
-    localStorage.setItem(CHAVE_BANCO, JSON.stringify(inicial));
-    return inicial;
-}
+const salvarBanco = () => { try { localStorage.setItem(CHAVE_BANCO, JSON.stringify(db)); } catch { notificar('Memória cheia.', 'erro'); } };
+const proximoId = (t) => (db.seq[t] = (db.seq[t] || 0) + 1);
+const pode = (p) => Boolean(sessao && (PERMISSOES[sessao.cargo] || []).includes(p));
+const moeda = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-function salvarBanco() {
-    try {
-        localStorage.setItem(CHAVE_BANCO, JSON.stringify(db));
-    } catch {
-        notificar('Limite de armazenamento do navegador atingido.', 'erro');
-    }
-}
-
-function proximoId(tabela) {
-    db.seq[tabela] = (db.seq[tabela] || 0) + 1;
-    return db.seq[tabela];
-}
-
-function salvarSessao(usuario) {
-    sessao = { id: usuario.id, nome: usuario.nome, email: usuario.email, cargo: usuario.cargo };
+function salvarSessao(u) {
+    sessao = { id: u.id, nome: u.nome, email: u.email, cargo: u.cargo };
     localStorage.setItem(CHAVE_SESSAO, JSON.stringify(sessao));
+    $('#infoUsuario').textContent = `${sessao.nome} • ${sessao.cargo}`;
 }
 
-function pode(permissao) {
-    return Boolean(sessao && (PERMISSOES[sessao.cargo] || []).includes(permissao));
+function registrarMov(produto_id, tipo, quantidade) {
+    db.movimentacoes.push({ id: proximoId('movimentacoes'), produto_id, tipo, quantidade, usuario_id: sessao?.id || null, criado_em: new Date().toISOString() });
 }
 
-function registrarMovimentacao(produtoId, tipo, quantidade) {
-    db.movimentacoes.push({
-        id: proximoId('movimentacoes'),
-        produto_id: produtoId,
-        tipo,
-        quantidade,
-        usuario_id: sessao?.id || null,
-        criado_em: new Date().toISOString()
-    });
-}
-
-/* ==================== 3. UTILITÁRIOS DE UI E FORMATAÇÃO ==================== */
-function escapar(valor) {
+function escapar(v) {
     const el = document.createElement('span');
-    el.textContent = valor ?? '';
+    el.textContent = v ?? '';
     return el.innerHTML;
-}
-
-function moeda(valor) {
-    return Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
 function dataBR(str, comHora = false) {
     if (!str) return '—';
-    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
-        const [a, m, d] = str.split('-');
-        return `${d}/${m}/${a}`;
-    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str.split('-').reverse().join('/');
     const dt = new Date(str);
     if (Number.isNaN(dt.getTime())) return str;
-    return comHora
-        ? `${dt.toLocaleDateString('pt-BR')} ${dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
-        : dt.toLocaleDateString('pt-BR');
+    return comHora ? `${dt.toLocaleDateString('pt-BR')} ${dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : dt.toLocaleDateString('pt-BR');
 }
 
-function notificar(mensagem, tipo = 'sucesso') {
-    const toast = document.createElement('output');
-    toast.className = `toast ${tipo === 'erro' ? 'toast-erro' : ''}`;
-    toast.textContent = mensagem;
-    $('#toastContainer').appendChild(toast);
-    setTimeout(() => toast.remove(), 3800);
+function preencherTabela(seletor, lista, cols, fn, msg = 'Nenhum registro encontrado.') {
+    $(seletor).innerHTML = lista.length ? lista.map(fn).join('') : `<tr><td colspan="${cols}" class="vazio">${msg}</td></tr>`;
 }
 
-function confirmar(pergunta, callback) {
+function mostrarErro(seletor, msg = '') {
+    const el = $(seletor);
+    el.textContent = msg;
+    el.hidden = !msg;
+    return Boolean(msg);
+}
+
+function notificar(msg, tipo = 'sucesso') {
+    const t = document.createElement('output');
+    t.className = `toast ${tipo === 'erro' ? 'toast-erro' : ''}`;
+    t.textContent = msg;
+    $('#toastContainer').appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+}
+
+function confirmar(pergunta, fn) {
     $('#textoConfirmar').textContent = pergunta;
-    acaoConfirmada = callback;
+    acaoConfirmada = fn;
     $('#modalConfirmar').showModal();
 }
 
 function aplicarTema(tema) {
-    const escolha = tema === 'claro' ? 'claro' : 'escuro';
-    document.documentElement.dataset.theme = escolha;
-    localStorage.setItem(CHAVE_TEMA, escolha);
-    $('#chkTema').checked = escolha === 'escuro';
+    const t = tema === 'claro' ? 'claro' : 'escuro';
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem(CHAVE_TEMA, t);
+    $('#chkTema').checked = t === 'escuro';
 }
 
-/* ==================== 4. AUTENTICAÇÃO E NAVEGAÇÃO ==================== */
-function atualizarVisaoAutenticacao() {
+/* 3. AUTENTICAÇÃO E NAVEGAÇÃO */
+function atualizarAutenticacao() {
     const logado = Boolean(sessao);
     $('#telaLogin').hidden = logado;
     $('#app').hidden = !logado;
-
     if (!logado) {
         const salvo = localStorage.getItem('lembrar_email') || '';
         $('#loginEmail').value = salvo;
@@ -199,893 +135,405 @@ function atualizarVisaoAutenticacao() {
         $('#loginSenha').value = '';
         return;
     }
-
     $('#infoUsuario').textContent = `${sessao.nome} • ${sessao.cargo}`;
     montarMenu();
     navegarPara('inicio');
 }
 
 function montarMenu() {
-    const itens = [
-        ['inicio',    'Painel Inicial', null],
-        ['vendas',    'Vendas',         'vendas'],
-        ['cadastros', 'Cadastros',      'cadastros'],
-        ['separacao', 'Separação',      'separacao'],
-        ['expedicao', 'Expedição',      'expedicao'],
-        ['suporte',   'Suporte',        'suporte']
-    ];
-
-    const botoes = itens
-        .filter(([, , perm]) => !perm || pode(perm))
-        .map(([id, rotulo]) => `<button type="button" data-ir="${id}">${rotulo}</button>`)
-        .join('');
-
-    $('#menuPrincipal').innerHTML = `
-        ${botoes}
-        <hr>
-        <button type="button" data-ir="configuracoes">Configurações</button>
-        <button type="button" id="btnSair">Sair</button>
-    `;
+    const links = [['inicio', 'Painel Inicial'], ['vendas', 'Vendas', 'vendas'], ['cadastros', 'Cadastros', 'cadastros'], ['separacao', 'Separação', 'separacao'], ['expedicao', 'Expedição', 'expedicao'], ['suporte', 'Suporte', 'suporte']]
+        .filter(([, , p]) => !p || pode(p))
+        .map(([id, txt]) => `<button type="button" data-acao="ir" data-secao="${id}">${txt}</button>`).join('');
+    $('#menuPrincipal').innerHTML = `${links}<hr><button type="button" data-acao="ir" data-secao="configuracoes">Configurações</button><button type="button" data-acao="sair">Sair</button>`;
 }
 
 function navegarPara(secao) {
-    const permissoesSecao = { vendas: 'vendas', cadastros: 'cadastros', separacao: 'separacao', expedicao: 'expedicao', suporte: 'suporte' };
-    if (permissoesSecao[secao] && !pode(permissoesSecao[secao])) {
-        notificar('Seu cargo não possui acesso a esta área.', 'erro');
-        return;
+    if (['vendas', 'cadastros', 'separacao', 'expedicao', 'suporte'].includes(secao) && !pode(secao)) {
+        return notificar('Seu cargo não possui permissão para esta área.', 'erro');
     }
-
-    secaoAtiva = secao;
-    $$('[data-secao]').forEach((el) => { el.hidden = el.dataset.secao !== secao; });
-    $$('#menuPrincipal [data-ir]').forEach((btn) => btn.classList.toggle('ativo', btn.dataset.ir === secao));
+    $$('[data-secao]').forEach((s) => { s.hidden = s.dataset.secao !== secao; });
+    $$('#menuPrincipal [data-secao]').forEach((b) => b.classList.toggle('ativo', b.dataset.secao === secao));
     $('#tituloTopo').textContent = TITULOS[secao] || 'StockControl';
     $('#sidebar').classList.remove('aberta');
-
-    const renderizadores = {
-        inicio:        renderizarInicio,
-        cadastros:     renderizarProdutos,
-        vendas:        renderizarVendas,
-        separacao:     renderizarSeparacao,
-        expedicao:     renderizarExpedicao,
-        configuracoes: renderizarConfiguracoes
-    };
-    renderizadores[secao]?.();
+    ({ inicio: renderizarInicio, cadastros: renderizarProdutos, vendas: renderizarVendas, separacao: renderizarSeparacao, expedicao: renderizarExpedicao, configuracoes: renderizarConfig })[secao]?.();
 }
 
-/* ==================== 5. PAINEL INICIAL ==================== */
+/* 4. TELAS E RENDERIZADORES */
 function renderizarInicio() {
     $('#boasVindas').textContent = `Bem-vindo, ${sessao.nome}!`;
-
-    const totalItens = db.produtos.reduce((acc, p) => acc + Number(p.estoque || 0), 0);
-    const baixoEstoque = db.produtos.filter((p) => Number(p.estoque) <= Number(p.estoque_minimo)).length;
-    const pedidosAtivos = db.pedidos.filter((p) => p.status !== 'enviado').length;
-
-    $('#numTotalItens').textContent = totalItens.toLocaleString('pt-BR');
+    $('#numTotalItens').textContent = db.produtos.reduce((s, p) => s + Number(p.estoque || 0), 0).toLocaleString('pt-BR');
     $('#seloTotalProdutos').textContent = `${db.produtos.length} produtos cadastrados`;
-    $('#numBaixoEstoque').textContent = baixoEstoque;
-    $('#numPedidosAtivos').textContent = pedidosAtivos;
+    $('#numBaixoEstoque').textContent = db.produtos.filter((p) => Number(p.estoque) <= Number(p.estoque_minimo)).length;
+    $('#numPedidosAtivos').textContent = db.pedidos.filter((p) => p.status !== 'enviado').length;
 
-    const ultimas = [...db.movimentacoes]
-        .sort((a, b) => new Date(b.criado_em) - new Date(a.criado_em))
-        .slice(0, 6);
-
-    if (!ultimas.length) {
-        $('#tbMovimentacoes').innerHTML = '<tr><td colspan="5" class="vazio">Nenhuma movimentação registrada.</td></tr>';
-        return;
-    }
-
-    $('#tbMovimentacoes').innerHTML = ultimas.map((m) => {
-        const prod = db.produtos.find((p) => p.id === m.produto_id);
-        const usu = db.usuarios.find((u) => u.id === m.usuario_id);
-        const entrada = m.tipo === 'entrada';
-        return `
-            <tr>
-                <td data-rotulo="Data/Hora">${dataBR(m.criado_em, true)}</td>
-                <td data-rotulo="Tipo"><span class="selo ${entrada ? 'selo-verde' : 'selo-azul'}">${entrada ? '↓ Entrada' : '↑ Saída'}</span></td>
-                <td data-rotulo="Produto">${escapar(prod?.nome || '—')}</td>
-                <td data-rotulo="Quantidade" class="${entrada ? 'txt-verde' : 'txt-vermelho'}">${entrada ? '+' : '-'}${m.quantidade} un.</td>
-                <td data-rotulo="Usuário">${escapar(usu?.nome || '—')}</td>
-            </tr>
-        `;
-    }).join('');
+    const ultimas = [...db.movimentacoes].sort((a, b) => new Date(b.criado_em) - new Date(a.criado_em)).slice(0, 6);
+    preencherTabela('#tbMovimentacoes', ultimas, 5, (m) => {
+        const prod = db.produtos.find((p) => p.id === m.produto_id), usu = db.usuarios.find((u) => u.id === m.usuario_id), ent = m.tipo === 'entrada';
+        return `<tr>
+            <td data-rotulo="Data/Hora">${dataBR(m.criado_em, true)}</td>
+            <td data-rotulo="Tipo"><span class="selo ${ent ? 'selo-verde' : 'selo-azul'}">${ent ? '↓ Entrada' : '↑ Saída'}</span></td>
+            <td data-rotulo="Produto">${escapar(prod?.nome || '—')}</td>
+            <td data-rotulo="Quantidade" class="${ent ? 'txt-verde' : 'txt-vermelho'}">${ent ? '+' : '-'}${m.quantidade} un.</td>
+            <td data-rotulo="Usuário">${escapar(usu?.nome || '—')}</td>
+        </tr>`;
+    });
 }
 
-/* ==================== 6. PRODUTOS, ESTOQUE E LOCALIZAÇÃO ==================== */
 function renderizarProdutos() {
-    $$('#abasProdutos [data-aba-prod]').forEach((b) => b.classList.toggle('ativo', b.dataset.abaProd === abaProduto));
-
-    const termo = $('#buscaProduto').value.trim().toLowerCase();
-    const filtrados = db.produtos
-        .filter((p) => {
-            if (abaProduto === 'baixo') return Number(p.estoque) <= Number(p.estoque_minimo);
-            if (abaProduto === 'local') return true;
-            return p.status === abaProduto;
-        })
-        .filter((p) => !termo || [p.nome, p.sku, p.cod_barras, p.localizacao].some((v) => (v || '').toLowerCase().includes(termo)))
+    $$('#abasProdutos [data-aba]').forEach((b) => b.classList.toggle('ativo', b.dataset.aba === abaProduto));
+    const q = $('#buscaProduto').value.trim().toLowerCase();
+    const lista = db.produtos
+        .filter((p) => abaProduto === 'baixo' ? Number(p.estoque) <= Number(p.estoque_minimo) : abaProduto === 'local' || p.status === abaProduto)
+        .filter((p) => !q || [p.nome, p.sku, p.cod_barras, p.localizacao].some((v) => (v || '').toLowerCase().includes(q)))
         .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 
-    if (!filtrados.length) {
-        $('#tbProdutos').innerHTML = '<tr><td colspan="7" class="vazio">Nenhum produto encontrado para este filtro.</td></tr>';
-        return;
-    }
-
-    $('#tbProdutos').innerHTML = filtrados.map((p) => {
+    preencherTabela('#tbProdutos', lista, 7, (p) => {
         const cat = db.categorias.find((c) => c.id === p.categoria_id);
-        const baixo = Number(p.estoque) <= Number(p.estoque_minimo);
-        return `
-            <tr>
-                <td data-rotulo="Produto">
-                    <span class="celula-prod">
-                        ${p.imagem ? `<img src="${p.imagem}" class="miniatura" alt="">` : ''}
-                        <span>
-                            <strong>${escapar(p.nome)}</strong>
-                            ${p.status === 'rascunho' ? ' <span class="selo selo-laranja">Rascunho</span>' : ''}
-                        </span>
-                    </span>
-                </td>
-                <td data-rotulo="SKU / Barras">${escapar(p.sku)}<br><span class="txt-suave">${escapar(p.cod_barras || '')}</span></td>
-                <td data-rotulo="Categoria">${escapar(cat?.nome || '—')}</td>
-                <td data-rotulo="Localização"><strong>${escapar(p.localizacao || 'Não informado')}</strong></td>
-                <td data-rotulo="Preço">
-                    ${moeda(p.preco)}
-                    ${p.promo_preco ? `<br><small class="txt-verde">Promo: ${moeda(p.promo_preco)}</small>` : ''}
-                </td>
-                <td data-rotulo="Estoque" class="${baixo ? 'txt-vermelho' : ''}">${p.estoque} un.</td>
-                <td data-rotulo="Ação"><button type="button" class="btn btn-contorno btn-pequeno" data-editar-prod="${p.id}">Editar</button></td>
-            </tr>
-        `;
-    }).join('');
+        return `<tr>
+            <td data-rotulo="Produto"><span class="celula-prod">${p.imagem ? `<img src="${p.imagem}" class="miniatura" alt="">` : ''}<span><strong>${escapar(p.nome)}</strong>${p.status === 'rascunho' ? ' <span class="selo selo-laranja">Rascunho</span>' : ''}</span></span></td>
+            <td data-rotulo="SKU / Barras">${escapar(p.sku)}<br><span class="txt-suave">${escapar(p.cod_barras || '')}</span></td>
+            <td data-rotulo="Categoria">${escapar(cat?.nome || '—')}</td>
+            <td data-rotulo="Localização"><strong>${escapar(p.localizacao || 'Não informado')}</strong></td>
+            <td data-rotulo="Preço">${moeda(p.preco)}${p.promo_preco ? `<br><small class="txt-verde">Promo: ${moeda(p.promo_preco)}</small>` : ''}</td>
+            <td data-rotulo="Estoque" class="${Number(p.estoque) <= Number(p.estoque_minimo) ? 'txt-vermelho' : ''}">${p.estoque} un.</td>
+            <td data-rotulo="Ação"><button type="button" class="btn btn-contorno btn-pequeno" data-acao="edit-prod" data-id="${p.id}">Editar</button></td>
+        </tr>`;
+    });
 }
 
 function abrirModalProduto(id = 0) {
-    const form = $('#formProduto');
-    form.reset();
-    $('#errosProduto').hidden = true;
-    $('#campoImagem').value = '';
+    const f = $('#formProduto'), prod = db.produtos.find((p) => p.id === Number(id));
+    f.reset(); mostrarErro('#errosProduto'); $('#campoImagem').value = '';
+    f.elements.categoria_id.innerHTML = '<option value="">— Nenhuma —</option>' +
+        [...db.categorias].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map((c) => `<option value="${c.id}">${escapar(c.nome)}</option>`).join('');
 
-    const cats = [...db.categorias].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-    form.elements.categoria_id.innerHTML = '<option value="">— Nenhuma —</option>' +
-        cats.map((c) => `<option value="${c.id}">${escapar(c.nome)}</option>`).join('');
-
-    const prod = db.produtos.find((p) => p.id === Number(id));
     $('#tituloModalProduto').textContent = prod ? 'Editar Produto' : 'Novo Produto';
     $('#btnExcluirProduto').hidden = !prod;
-    form.elements.id.value = prod ? prod.id : '';
-
+    f.elements.id.value = prod?.id || '';
     if (prod) {
-        const campos = ['nome', 'sku', 'preco', 'estoque', 'estoque_minimo', 'localizacao', 'cod_barras', 'fornecedor', 'plataforma', 'promo_dia', 'breve_descricao', 'descricao'];
-        campos.forEach((c) => { form.elements[c].value = prod[c] ?? ''; });
-        form.elements.promo_preco.value = prod.promo_preco ?? '';
-        form.elements.categoria_id.value = prod.categoria_id || '';
-        imagemProdutoTemp = prod.imagem || '';
-    } else {
-        imagemProdutoTemp = '';
+        ['nome', 'sku', 'preco', 'estoque', 'estoque_minimo', 'localizacao', 'cod_barras', 'fornecedor', 'plataforma', 'promo_dia', 'breve_descricao', 'descricao'].forEach((k) => { f.elements[k].value = prod[k] ?? ''; });
+        f.elements.promo_preco.value = prod.promo_preco ?? '';
+        f.elements.categoria_id.value = prod.categoria_id || '';
     }
-
-    atualizarPreviewImagem();
+    imgTemp = prod?.imagem || '';
+    $('#boxPreview').hidden = !imgTemp;
+    if (imgTemp) $('#previewImagem').src = imgTemp;
     $('#modalProduto').showModal();
 }
 
-function atualizarPreviewImagem() {
-    const temImg = Boolean(imagemProdutoTemp);
-    $('#boxPreview').hidden = !temImg;
-    if (temImg) $('#previewImagem').src = imagemProdutoTemp;
-}
-
-function redimensionarImagem(arquivo) {
+function redimensionarImagem(arq) {
     return new Promise((resolve, reject) => {
-        if (!arquivo.type.startsWith('image/')) return reject(new Error('Selecione uma imagem válida.'));
-        const leitor = new FileReader();
-        leitor.onload = () => {
+        if (!arq.type.startsWith('image/')) return reject(new Error('Envie uma imagem válida.'));
+        const r = new FileReader();
+        r.onload = () => {
             const img = new Image();
             img.onload = () => {
-                const max = 420;
-                const escala = Math.min(1, max / Math.max(img.width, img.height));
-                const canvas = document.createElement('canvas');
-                canvas.width = Math.round(img.width * escala);
-                canvas.height = Math.round(img.height * escala);
-                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                resolve(canvas.toDataURL('image/jpeg', 0.8));
+                const esc = Math.min(1, 420 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+                cv.width = Math.round(img.width * esc); cv.height = Math.round(img.height * esc);
+                cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+                resolve(cv.toDataURL('image/jpeg', 0.8));
             };
-            img.onerror = () => reject(new Error('Erro ao processar imagem.'));
-            img.src = leitor.result;
+            img.onerror = () => reject(new Error('Falha ao ler imagem.'));
+            img.src = r.result;
         };
-        leitor.readAsDataURL(arquivo);
+        r.readAsDataURL(arq);
     });
 }
 
-/* ==================== 7. VENDAS ==================== */
 function renderizarVendas() {
-    const form = $('#formVenda');
-    if (!form.elements.data_emissao.value) {
-        form.elements.data_emissao.value = new Date().toISOString().slice(0, 10);
-    }
+    const f = $('#formVenda');
+    if (!f.elements.data_emissao.value) f.elements.data_emissao.value = new Date().toISOString().slice(0, 10);
+    const pubs = db.produtos.filter((p) => p.status === 'publicado').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    f.elements.produto_id.innerHTML = pubs.length
+        ? pubs.map((p) => `<option value="${p.id}">${escapar(p.nome)} (${escapar(p.sku)}) — ${p.estoque} un.</option>`).join('')
+        : '<option value="">Cadastre um produto publicado</option>';
 
-    const publicados = db.produtos
-        .filter((p) => p.status === 'publicado')
-        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-
-    form.elements.produto_id.innerHTML = publicados.length
-        ? publicados.map((p) => `<option value="${p.id}">${escapar(p.nome)} (${escapar(p.sku)}) — ${p.estoque} un.</option>`).join('')
-        : '<option value="">Cadastre um produto publicado primeiro</option>';
-
-    const pedidos = [...db.pedidos].sort((a, b) => b.id - a.id);
-    $('#tbVendas').innerHTML = pedidos.length
-        ? pedidos.map((p) => `
-            <tr>
-                <td data-rotulo="Nº Pedido"><strong>#${escapar(p.numero)}</strong></td>
-                <td data-rotulo="Destinatário">${escapar(p.destinatario)}</td>
-                <td data-rotulo="Data">${dataBR(p.data_emissao)}</td>
-                <td data-rotulo="Transportadora">${escapar(p.transportadora)}</td>
-                <td data-rotulo="Status"><span class="status status-${p.status}">${STATUS_PEDIDO[p.status]}</span></td>
-            </tr>
-        `).join('')
-        : '<tr><td colspan="5" class="vazio">Nenhum pedido registrado.</td></tr>';
+    preencherTabela('#tbVendas', [...db.pedidos].sort((a, b) => b.id - a.id), 5, (p) => `<tr>
+        <td data-rotulo="Nº Pedido"><strong>#${escapar(p.numero)}</strong></td>
+        <td data-rotulo="Destinatário">${escapar(p.destinatario)}</td>
+        <td data-rotulo="Data">${dataBR(p.data_emissao)}</td>
+        <td data-rotulo="Transportadora">${escapar(p.transportadora)}</td>
+        <td data-rotulo="Status"><span class="status status-${p.status}">${STATUS_PEDIDO[p.status]}</span></td>
+    </tr>`);
 }
 
-/* ==================== 8. SEPARAÇÃO E CONFERÊNCIA ==================== */
 function renderizarSeparacao() {
-    const etapas = [
-        ['em_separacao', 'Em separação'],
-        ['separado',     'Separado'],
-        ['pronto_envio', 'Pronto para envio']
-    ];
+    $('#abasSeparacao').innerHTML = [['em_separacao', 'Em separação'], ['separado', 'Separado'], ['pronto_envio', 'Pronto para envio']]
+        .map(([k, txt]) => `<button type="button" data-acao="aba-sep" data-aba="${k}" class="${abaSeparacao === k ? 'ativo' : ''}">${txt} (${db.pedidos.filter((p) => p.status === k).length})</button>`).join('');
 
-    $('#abasSeparacao').innerHTML = etapas.map(([chave, rotulo]) => {
-        const qtd = db.pedidos.filter((p) => p.status === chave).length;
-        return `<button type="button" data-aba-sep="${chave}" class="${abaSeparacao === chave ? 'ativo' : ''}">${rotulo} (${qtd})</button>`;
-    }).join('');
+    const q = $('#buscaSeparacao').value.trim().toLowerCase();
+    const pedidos = db.pedidos.filter((p) => p.status === abaSeparacao && (!q || p.numero.toLowerCase().includes(q) || p.destinatario.toLowerCase().includes(q)));
+    if (!pedidos.length) { $('#listaSeparacao').innerHTML = '<p class="painel vazio">Nenhum pedido nesta etapa.</p>'; return; }
 
-    const termo = $('#buscaSeparacao').value.trim().toLowerCase();
-    const pedidos = db.pedidos
-        .filter((p) => p.status === abaSeparacao)
-        .filter((p) => !termo || p.numero.toLowerCase().includes(termo) || p.destinatario.toLowerCase().includes(termo));
-
-    const container = $('#listaSeparacao');
-    if (!pedidos.length) {
-        container.innerHTML = '<p class="painel vazio">Nenhum pedido nesta etapa.</p>';
-        return;
-    }
-
-    container.innerHTML = pedidos.map((ped) => {
-        const itens = db.pedido_itens.filter((i) => i.pedido_id === ped.id);
-        const emSeparacao = ped.status === 'em_separacao';
-
-        const linhas = itens.map((it) => {
-            const prod = db.produtos.find((p) => p.id === it.produto_id) || {};
-            const cat = db.categorias.find((c) => c.id === prod.categoria_id);
-            return `
-                <tr>
-                    <td data-rotulo="SKU">${escapar(prod.sku || '—')}</td>
-                    <td data-rotulo="Produto">${escapar(prod.nome || '—')}</td>
-                    <td data-rotulo="Categoria">${escapar(cat?.nome || '—')}</td>
-                    <td data-rotulo="Quantidade">${it.quantidade} un.</td>
-                    <td data-rotulo="Localização"><strong>${escapar(prod.localizacao || '—')}</strong></td>
-                    <td data-rotulo="Item">
-                        <button type="button" class="btn btn-vermelho btn-pequeno" data-remover-item="${it.id}" ${emSeparacao ? '' : 'disabled'}>Remover</button>
-                    </td>
-                </tr>
-            `;
+    $('#listaSeparacao').innerHTML = pedidos.map((ped) => {
+        const emSep = ped.status === 'em_separacao';
+        const linhas = db.pedido_itens.filter((i) => i.pedido_id === ped.id).map((it) => {
+            const prod = db.produtos.find((p) => p.id === it.produto_id) || {}, cat = db.categorias.find((c) => c.id === prod.categoria_id);
+            return `<tr><td data-rotulo="SKU">${escapar(prod.sku || '—')}</td><td data-rotulo="Produto">${escapar(prod.nome || '—')}</td><td data-rotulo="Categoria">${escapar(cat?.nome || '—')}</td><td data-rotulo="Qtd.">${it.quantidade} un.</td><td data-rotulo="Localização"><strong>${escapar(prod.localizacao || '—')}</strong></td><td data-rotulo="Ação"><button type="button" class="btn btn-vermelho btn-pequeno" data-acao="rem-item" data-id="${it.id}" ${emSep ? '' : 'disabled'}>Remover</button></td></tr>`;
         }).join('');
 
-        return `
-            <details class="card-pedido" open>
-                <summary>
-                    <span><small>Nº Pedido</small><strong>#${escapar(ped.numero)}</strong></span>
-                    <span><small>Destinatário</small>${escapar(ped.destinatario)}</span>
-                    <span><small>Emissão</small>${dataBR(ped.data_emissao)}</span>
-                    <span><small>Transportadora</small>${escapar(ped.transportadora)}</span>
-                    <span><span class="status status-${ped.status}">${STATUS_PEDIDO[ped.status]}</span></span>
-                </summary>
-                <section class="corpo-pedido">
-                    <dl class="dados-nota">
-                        <section><dt>Destinatário</dt><dd>${escapar(ped.destinatario)}</dd></section>
-                        <section><dt>Nota / Pedido</dt><dd>#${escapar(ped.numero)}</dd></section>
-                        <section><dt>Data de emissão</dt><dd>${dataBR(ped.data_emissao)}</dd></section>
-                        <section><dt>Volumes</dt><dd>${ped.volumes || 'Não informado'}</dd></section>
-                    </dl>
-
-                    <section class="tabela-wrap">
-                        <table class="tabela">
-                            <thead>
-                                <tr><th>SKU</th><th>Produto</th><th>Categoria</th><th>Qtd.</th><th>Localização</th><th>Ação</th></tr>
-                            </thead>
-                            <tbody>${linhas}</tbody>
-                        </table>
-                    </section>
-
-                    <footer class="acoes-pedido">
-                        <button type="button" class="btn btn-verde" data-separar-ped="${ped.id}" ${emSeparacao ? '' : 'disabled'}>
-                            📦 Separar pedido (baixar estoque)
-                        </button>
-                        <form class="form-volumes" data-form-vol="${ped.id}">
-                            <input type="number" name="volumes" min="1" placeholder="Volumes" value="${ped.volumes || ''}" aria-label="Volumes" required>
-                            <button type="submit" class="btn btn-azul btn-pequeno">Salvar volumes</button>
-                        </form>
-                    </footer>
-                </section>
-            </details>
-        `;
+        return `<details class="card-pedido" open>
+            <summary>
+                <span><small>Nº Pedido</small><strong>#${escapar(ped.numero)}</strong></span>
+                <span><small>Destinatário</small>${escapar(ped.destinatario)}</span>
+                <span><small>Emissão</small>${dataBR(ped.data_emissao)}</span>
+                <span><small>Transportadora</small>${escapar(ped.transportadora)}</span>
+                <span><span class="status status-${ped.status}">${STATUS_PEDIDO[ped.status]}</span></span>
+            </summary>
+            <section class="corpo-pedido">
+                <dl class="dados-nota">
+                    <section><dt>Destinatário</dt><dd>${escapar(ped.destinatario)}</dd></section>
+                    <section><dt>Nota</dt><dd>#${escapar(ped.numero)}</dd></section>
+                    <section><dt>Emissão</dt><dd>${dataBR(ped.data_emissao)}</dd></section>
+                    <section><dt>Volumes</dt><dd>${ped.volumes || 'Não informado'}</dd></section>
+                </dl>
+                <table class="tabela"><thead><tr><th>SKU</th><th>Produto</th><th>Categoria</th><th>Qtd.</th><th>Localização</th><th>Ação</th></tr></thead><tbody>${linhas}</tbody></table>
+                <footer class="acoes-pedido">
+                    <button type="button" class="btn btn-verde" data-acao="separar" data-id="${ped.id}" ${emSep ? '' : 'disabled'}>📦 Separar pedido</button>
+                    <form class="form-volumes" data-form-vol="${ped.id}"><input type="number" name="volumes" min="1" placeholder="Volumes" value="${ped.volumes || ''}" required><button type="submit" class="btn btn-azul btn-pequeno">Salvar volumes</button></form>
+                </footer>
+            </section>
+        </details>`;
     }).join('');
 }
 
-function separarPedido(pedidoId) {
-    const ped = db.pedidos.find((p) => p.id === pedidoId);
+function separarPedido(id) {
+    const ped = db.pedidos.find((p) => p.id === id);
     if (!ped || ped.status !== 'em_separacao') return;
-
     const itens = db.pedido_itens.filter((i) => i.pedido_id === ped.id);
-    const semSaldo = itens.find((it) => {
-        const prod = db.produtos.find((p) => p.id === it.produto_id);
-        return !prod || Number(prod.estoque) < Number(it.quantidade);
-    });
-
-    if (semSaldo) {
-        const prod = db.produtos.find((p) => p.id === semSaldo.produto_id);
-        notificar(`Estoque insuficiente para "${prod?.nome || 'item'}".`, 'erro');
-        return;
-    }
+    const falta = itens.find((it) => { const p = db.produtos.find((x) => x.id === it.produto_id); return !p || Number(p.estoque) < Number(it.quantidade); });
+    if (falta) return notificar(`Estoque insuficiente para "${db.produtos.find((x) => x.id === falta.produto_id)?.nome || 'item'}".`, 'erro');
 
     itens.forEach((it) => {
-        const prod = db.produtos.find((p) => p.id === it.produto_id);
-        prod.estoque -= Number(it.quantidade);
-        registrarMovimentacao(prod.id, 'saida', Number(it.quantidade));
+        const p = db.produtos.find((x) => x.id === it.produto_id);
+        p.estoque -= Number(it.quantidade);
+        registrarMov(p.id, 'saida', Number(it.quantidade));
     });
-
     ped.status = ped.volumes ? 'pronto_envio' : 'separado';
     abaSeparacao = ped.status;
-    salvarBanco();
-    notificar(`Pedido #${ped.numero} separado com sucesso.`);
-    renderizarSeparacao();
+    salvarBanco(); renderizarSeparacao(); notificar(`Pedido #${ped.numero} separado.`);
 }
 
-/* ==================== 9. EXPEDIÇÃO ==================== */
 function renderizarExpedicao() {
-    const ordem = { pronto_envio: 1, separado: 2, enviado: 3 };
-    const lista = db.pedidos
-        .filter((p) => ordem[p.status])
-        .sort((a, b) => ordem[a.status] - ordem[b.status]);
-
-    if (!lista.length) {
-        $('#tbExpedicao').innerHTML = '<tr><td colspan="6" class="vazio">Nenhum pedido aguardando expedição.</td></tr>';
-        return;
-    }
-
-    $('#tbExpedicao').innerHTML = lista.map((p) => {
-        let acao = '<span class="txt-verde">✔ Enviado</span>';
-        if (p.status === 'pronto_envio') {
-            acao = `<button type="button" class="btn btn-verde btn-pequeno" data-enviar-ped="${p.id}">Marcar como enviado</button>`;
-        } else if (p.status === 'separado') {
-            acao = `<button type="button" class="btn btn-cinza btn-pequeno" data-ir-volumes="${p.id}">Informar volumes</button>`;
-        }
-        return `
-            <tr>
-                <td data-rotulo="Nº Pedido"><strong>#${escapar(p.numero)}</strong></td>
-                <td data-rotulo="Destinatário">${escapar(p.destinatario)}</td>
-                <td data-rotulo="Transportadora">${escapar(p.transportadora)}</td>
-                <td data-rotulo="Volumes">${p.volumes || '—'}</td>
-                <td data-rotulo="Status"><span class="status status-${p.status}">${STATUS_PEDIDO[p.status]}</span></td>
-                <td data-rotulo="Ação">${acao}</td>
-            </tr>
-        `;
-    }).join('');
+    const ord = { pronto_envio: 1, separado: 2, enviado: 3 };
+    const lista = db.pedidos.filter((p) => ord[p.status]).sort((a, b) => ord[a.status] - ord[b.status]);
+    preencherTabela('#tbExpedicao', lista, 6, (p) => {
+        const acao = p.status === 'pronto_envio' ? `<button type="button" class="btn btn-verde btn-pequeno" data-acao="enviar" data-id="${p.id}">Marcar como enviado</button>`
+            : p.status === 'separado' ? '<button type="button" class="btn btn-cinza btn-pequeno" data-acao="ir-vol">Informar volumes</button>' : '<span class="txt-verde">✔ Enviado</span>';
+        return `<tr>
+            <td data-rotulo="Nº Pedido"><strong>#${escapar(p.numero)}</strong></td>
+            <td data-rotulo="Destinatário">${escapar(p.destinatario)}</td>
+            <td data-rotulo="Transportadora">${escapar(p.transportadora)}</td>
+            <td data-rotulo="Volumes">${p.volumes || '—'}</td>
+            <td data-rotulo="Status"><span class="status status-${p.status}">${STATUS_PEDIDO[p.status]}</span></td>
+            <td data-rotulo="Ação">${acao}</td>
+        </tr>`;
+    });
 }
 
-/* ==================== 10. CONFIGURAÇÕES E ADMINISTRAÇÃO ==================== */
-function renderizarConfiguracoes() {
+function renderizarConfig() {
     $('#perfilNome').value = sessao.nome;
     $('#chkTema').checked = document.documentElement.dataset.theme !== 'claro';
-
     const admin = pode('admin');
     $('#blocoAdmin').hidden = !admin;
     if (!admin) return;
 
-    // Usuários
-    const usuarios = [...db.usuarios].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-    $('#tbUsuarios').innerHTML = usuarios.map((u) => `
-        <tr>
-            <td data-rotulo="Nome"><strong>${escapar(u.nome)}</strong></td>
-            <td data-rotulo="E-mail">${escapar(u.email)}</td>
-            <td data-rotulo="Telefone">${escapar(u.telefone || '—')}</td>
-            <td data-rotulo="Cargo"><span class="selo selo-azul">${escapar(u.cargo)}</span></td>
-            <td data-rotulo="Ações">
-                <button type="button" class="btn btn-contorno btn-pequeno" data-editar-usu="${u.id}">Editar</button>
-                <button type="button" class="btn btn-vermelho btn-pequeno" data-excluir-usu="${u.id}" ${u.id === sessao.id ? 'disabled' : ''}>Excluir</button>
-            </td>
-        </tr>
-    `).join('');
+    preencherTabela('#tbUsuarios', [...db.usuarios].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')), 5, (u) => `<tr>
+        <td data-rotulo="Nome"><strong>${escapar(u.nome)}</strong></td>
+        <td data-rotulo="E-mail">${escapar(u.email)}</td>
+        <td data-rotulo="Telefone">${escapar(u.telefone || '—')}</td>
+        <td data-rotulo="Cargo"><span class="selo selo-azul">${escapar(u.cargo)}</span></td>
+        <td data-rotulo="Ações">
+            <button type="button" class="btn btn-contorno btn-pequeno" data-acao="edit-usu" data-id="${u.id}">Editar</button>
+            <button type="button" class="btn btn-vermelho btn-pequeno" data-acao="del-usu" data-id="${u.id}" ${u.id === sessao.id ? 'disabled' : ''}>Excluir</button>
+        </td>
+    </tr>`);
 
-    // Categorias
     const cats = [...db.categorias].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
     $('#listaCategorias').innerHTML = cats.length
-        ? cats.map((c) => {
-            const qtd = db.produtos.filter((p) => p.categoria_id === c.id).length;
-            return `<li>${escapar(c.nome)} <small class="txt-suave">(${qtd})</small><button type="button" data-excluir-cat="${c.id}" aria-label="Remover categoria">×</button></li>`;
-        }).join('')
-        : '<li class="txt-suave">Nenhuma categoria cadastrada.</li>';
+        ? cats.map((c) => `<li>${escapar(c.nome)} <small class="txt-suave">(${db.produtos.filter((p) => p.categoria_id === c.id).length})</small><button type="button" data-acao="del-cat" data-id="${c.id}">×</button></li>`).join('')
+        : '<li class="txt-suave">Nenhuma categoria.</li>';
 
-    // Histórico
-    const hist = [...db.historico_login].sort((a, b) => new Date(b.logou_em) - new Date(a.logou_em)).slice(0, 30);
-    $('#tbHistorico').innerHTML = hist.map((h) => {
+    preencherTabela('#tbHistorico', [...db.historico_login].sort((a, b) => new Date(b.logou_em) - new Date(a.logou_em)).slice(0, 30), 3, (h) => {
         const u = db.usuarios.find((x) => x.id === h.usuario_id);
-        return `
-            <tr>
-                <td data-rotulo="Nome">${escapar(u?.nome || '—')}</td>
-                <td data-rotulo="Cargo">${escapar(u?.cargo || '—')}</td>
-                <td data-rotulo="Data / Hora">${dataBR(h.logou_em, true)}</td>
-            </tr>
-        `;
-    }).join('');
+        return `<tr><td data-rotulo="Nome">${escapar(u?.nome || '—')}</td><td data-rotulo="Cargo">${escapar(u?.cargo || '—')}</td><td data-rotulo="Data / Hora">${dataBR(h.logou_em, true)}</td></tr>`;
+    });
 }
 
 function abrirModalUsuario(id = 0) {
-    const form = $('#formUsuario');
-    form.reset();
-    $('#errosUsuario').hidden = true;
-    form.elements.cargo.innerHTML = Object.keys(PERMISSOES).map((c) => `<option value="${c}">${c}</option>`).join('');
-
-    const usu = db.usuarios.find((u) => u.id === Number(id));
-    $('#tituloModalUsuario').textContent = usu ? 'Editar Usuário' : 'Adicionar Usuário';
-    $('#dicaSenhaUsuario').hidden = !usu;
-    form.elements.senha.required = !usu;
-    form.elements.confirmar.required = !usu;
-    form.elements.id.value = usu ? usu.id : '';
-
-    if (usu) {
-        form.elements.nome.value = usu.nome;
-        form.elements.email.value = usu.email;
-        form.elements.telefone.value = usu.telefone || '';
-        form.elements.cargo.value = usu.cargo;
-    } else {
-        form.elements.cargo.value = 'Vendedor';
-    }
+    const f = $('#formUsuario'), u = db.usuarios.find((x) => x.id === Number(id));
+    f.reset(); mostrarErro('#errosUsuario');
+    f.elements.cargo.innerHTML = Object.keys(PERMISSOES).map((c) => `<option value="${c}">${c}</option>`).join('');
+    $('#tituloModalUsuario').textContent = u ? 'Editar Usuário' : 'Adicionar Usuário';
+    $('#dicaSenhaUsuario').hidden = !u;
+    f.elements.senha.required = f.elements.confirmar.required = !u;
+    f.elements.id.value = u?.id || '';
+    if (u) ['nome', 'email', 'telefone', 'cargo'].forEach((k) => { f.elements[k].value = u[k] || ''; });
+    else f.elements.cargo.value = 'Vendedor';
     $('#modalUsuario').showModal();
 }
 
-/* ==================== 11. EVENTOS GLOBAIS E FORMULÁRIOS ==================== */
-function iniciarEventos() {
-    // Cliques delegados gerais
-    document.addEventListener('click', (ev) => {
-        const alvo = ev.target;
+/* 5. AÇÕES E EVENTOS */
+const ACOES = {
+    demo:       (el) => { $('#loginEmail').value = el.dataset.email; $('#loginSenha').value = '123456'; },
+    senha:      (el) => { const c = $(`#${el.dataset.alvo}`); if (c) c.type = c.type === 'password' ? 'text' : 'password'; },
+    fechar:     (el) => el.closest('dialog')?.close(),
+    ir:         (el) => navegarPara(el.dataset.secao),
+    sair:       () => { localStorage.removeItem(CHAVE_SESSAO); sessao = null; atualizarAutenticacao(); },
+    'aba-prod': (el) => { abaProduto = el.dataset.aba; renderizarProdutos(); },
+    'aba-sep':  (el) => { abaSeparacao = el.dataset.aba; renderizarSeparacao(); },
+    'edit-prod':(el) => abrirModalProduto(el.dataset.id),
+    separar:    (el) => separarPedido(Number(el.dataset.id)),
+    'ir-vol':   () => { if (pode('separacao')) { abaSeparacao = 'separado'; navegarPara('separacao'); } },
+    'edit-usu': (el) => abrirModalUsuario(el.dataset.id),
+    'rem-item': (el) => confirmar('Remover este item da separação?', () => {
+        const id = Number(el.dataset.id), it = db.pedido_itens.find((i) => i.id === id);
+        if (!it) return;
+        db.pedido_itens = db.pedido_itens.filter((i) => i.id !== id);
+        if (!db.pedido_itens.some((i) => i.pedido_id === it.pedido_id)) db.pedidos = db.pedidos.filter((p) => p.id !== it.pedido_id);
+        salvarBanco(); renderizarSeparacao(); notificar('Item removido.');
+    }),
+    enviar:     (el) => {
+        const ped = db.pedidos.find((p) => p.id === Number(el.dataset.id));
+        if (ped) confirmar(`Confirmar envio do pedido #${ped.numero}?`, () => { ped.status = 'enviado'; salvarBanco(); renderizarExpedicao(); notificar(`Pedido #${ped.numero} enviado!`); });
+    },
+    'del-usu':  (el) => {
+        const id = Number(el.dataset.id), u = db.usuarios.find((x) => x.id === id);
+        if (u && id !== sessao.id) confirmar(`Excluir o usuário "${u.nome}"?`, () => { db.usuarios = db.usuarios.filter((x) => x.id !== id); salvarBanco(); renderizarConfig(); notificar('Usuário excluído.'); });
+    },
+    'del-cat':  (el) => {
+        const id = Number(el.dataset.id), c = db.categorias.find((x) => x.id === id);
+        if (c) confirmar(`Remover a categoria "${c.nome}"?`, () => {
+            db.categorias = db.categorias.filter((x) => x.id !== id);
+            db.produtos.forEach((p) => { if (p.categoria_id === id) p.categoria_id = null; });
+            salvarBanco(); renderizarConfig(); notificar('Categoria removida.');
+        });
+    }
+};
 
-        const btnDemo = alvo.closest('[data-demo]');
-        if (btnDemo) {
-            $('#loginEmail').value = btnDemo.dataset.demo;
-            $('#loginSenha').value = '123456';
-            return;
-        }
+document.addEventListener('click', (ev) => {
+    const el = ev.target.closest('[data-acao]');
+    if (el) ACOES[el.dataset.acao]?.(el);
+});
 
-        const btnOlho = alvo.closest('[data-ver-senha]');
-        if (btnOlho) {
-            const input = document.getElementById(btnOlho.dataset.verSenha);
-            if (input) input.type = input.type === 'password' ? 'text' : 'password';
-            return;
-        }
+$$('dialog.modal').forEach((d) => d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); }));
+$('#btnConfirmarSim').addEventListener('click', () => { $('#modalConfirmar').close(); acaoConfirmada?.(); acaoConfirmada = null; });
+$('#btnMenuMobile').addEventListener('click', () => $('#sidebar').classList.toggle('aberta'));
+$('#btnTemaTopo').addEventListener('click', () => aplicarTema(document.documentElement.dataset.theme === 'claro' ? 'escuro' : 'claro'));
+$('#chkTema').addEventListener('change', (ev) => aplicarTema(ev.target.checked ? 'escuro' : 'claro'));
 
-        if (alvo.closest('[data-fechar-modal]')) {
-            alvo.closest('dialog')?.close();
-            return;
-        }
-
-        const btnIr = alvo.closest('[data-ir]');
-        if (btnIr) {
-            navegarPara(btnIr.dataset.ir);
-            return;
-        }
-
-        if (alvo.closest('#btnSair')) {
-            localStorage.removeItem(CHAVE_SESSAO);
-            sessao = null;
-            atualizarVisaoAutenticacao();
-            return;
-        }
-
-        // Ações de tabelas e listas
-        const editarProd = alvo.closest('[data-editar-prod]');
-        if (editarProd) return abrirModalProduto(editarProd.dataset.editarProd);
-
-        const abaProd = alvo.closest('[data-aba-prod]');
-        if (abaProd) {
-            abaProduto = abaProd.dataset.abaProd;
-            return renderizarProdutos();
-        }
-
-        const abaSep = alvo.closest('[data-aba-sep]');
-        if (abaSep) {
-            abaSeparacao = abaSep.dataset.abaSep;
-            return renderizarSeparacao();
-        }
-
-        const btnSep = alvo.closest('[data-separar-ped]');
-        if (btnSep) return separarPedido(Number(btnSep.dataset.separarPed));
-
-        const btnRemItem = alvo.closest('[data-remover-item]');
-        if (btnRemItem) {
-            const itemId = Number(btnRemItem.dataset.removerItem);
-            return confirmar('Remover este item da separação?', () => {
-                const item = db.pedido_itens.find((i) => i.id === itemId);
-                if (!item) return;
-                db.pedido_itens = db.pedido_itens.filter((i) => i.id !== itemId);
-                if (!db.pedido_itens.some((i) => i.pedido_id === item.pedido_id)) {
-                    db.pedidos = db.pedidos.filter((p) => p.id !== item.pedido_id);
-                }
-                salvarBanco();
-                notificar('Item removido da separação.');
-                renderizarSeparacao();
-            });
-        }
-
-        const btnEnviar = alvo.closest('[data-enviar-ped]');
-        if (btnEnviar) {
-            const ped = db.pedidos.find((p) => p.id === Number(btnEnviar.dataset.enviarPed));
-            if (!ped) return;
-            return confirmar(`Confirmar expedição do pedido #${ped.numero}?`, () => {
-                ped.status = 'enviado';
-                salvarBanco();
-                notificar(`Pedido #${ped.numero} enviado!`);
-                renderizarExpedicao();
-            });
-        }
-
-        const btnIrVol = alvo.closest('[data-ir-volumes]');
-        if (btnIrVol && pode('separacao')) {
-            abaSeparacao = 'separado';
-            return navegarPara('separacao');
-        }
-
-        const editarUsu = alvo.closest('[data-editar-usu]');
-        if (editarUsu) return abrirModalUsuario(editarUsu.dataset.editarUsu);
-
-        const excluirUsu = alvo.closest('[data-excluir-usu]');
-        if (excluirUsu) {
-            const id = Number(excluirUsu.dataset.excluirUsu);
-            const usu = db.usuarios.find((u) => u.id === id);
-            if (!usu || id === sessao.id) return;
-            return confirmar(`Excluir o usuário "${usu.nome}"?`, () => {
-                db.usuarios = db.usuarios.filter((u) => u.id !== id);
-                salvarBanco();
-                notificar('Usuário removido.');
-                renderizarConfiguracoes();
-            });
-        }
-
-        const excluirCat = alvo.closest('[data-excluir-cat]');
-        if (excluirCat) {
-            const id = Number(excluirCat.dataset.excluirCat);
-            const cat = db.categorias.find((c) => c.id === id);
-            if (!cat) return;
-            return confirmar(`Remover a categoria "${cat.nome}"?`, () => {
-                db.categorias = db.categorias.filter((c) => c.id !== id);
-                db.produtos.forEach((p) => { if (p.categoria_id === id) p.categoria_id = null; });
-                salvarBanco();
-                notificar('Categoria removida.');
-                renderizarConfiguracoes();
-            });
-        }
-    });
-
-    // Fechar dialog ao clicar no backdrop
-    $$('dialog.modal').forEach((dlg) => {
-        dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
-    });
-
-    $('#btnConfirmarSim').addEventListener('click', () => {
-        $('#modalConfirmar').close();
-        if (acaoConfirmada) {
-            const fn = acaoConfirmada;
-            acaoConfirmada = null;
-            fn();
-        }
-    });
-
-    // Topo e Tema
-    $('#btnMenuMobile').addEventListener('click', () => $('#sidebar').classList.toggle('aberta'));
-    $('#btnTemaTopo').addEventListener('click', () => {
-        aplicarTema(document.documentElement.dataset.theme === 'claro' ? 'escuro' : 'claro');
-    });
-    $('#chkTema').addEventListener('change', (ev) => aplicarTema(ev.target.checked ? 'escuro' : 'claro'));
-
-    // Login
-    $('#formLogin').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const email = $('#loginEmail').value.trim().toLowerCase();
-        const senha = $('#loginSenha').value;
-        const usu = db.usuarios.find((u) => u.email.toLowerCase() === email && u.senha === senha);
-
-        if (!usu) {
-            $('#erroLogin').textContent = 'E-mail ou senha incorretos.';
-            $('#erroLogin').hidden = false;
-            return;
-        }
-        $('#erroLogin').hidden = true;
-
-        if ($('#loginLembrar').checked) localStorage.setItem('lembrar_email', usu.email);
-        else localStorage.removeItem('lembrar_email');
-
-        db.historico_login.push({ id: proximoId('historico'), usuario_id: usu.id, logou_em: new Date().toISOString() });
-        salvarBanco();
-        salvarSessao(usu);
-        atualizarVisaoAutenticacao();
-    });
-
-    // Painel Inicial: pesquisa rápida e atalho estoque baixo
-    $('#formPesquisaInicio').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const termo = ev.target.elements.q.value.trim();
-        if (pode('cadastros')) {
-            abaProduto = 'publicado';
-            $('#buscaProduto').value = termo;
-            navegarPara('cadastros');
-        } else if (pode('separacao')) {
-            $('#buscaSeparacao').value = termo;
-            navegarPara('separacao');
-        }
-        ev.target.reset();
-    });
-
-    const irBaixoEstoque = () => {
-        if (!pode('cadastros')) return;
-        abaProduto = 'baixo';
-        navegarPara('cadastros');
-    };
-    $('#cardBaixoEstoque').addEventListener('click', irBaixoEstoque);
-    $('#cardBaixoEstoque').addEventListener('keydown', (ev) => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            irBaixoEstoque();
-        }
-    });
-
-    // Produtos: busca, upload, salvar e excluir
-    $('#buscaProduto').addEventListener('input', renderizarProdutos);
-    $('#btnNovoProduto').addEventListener('click', () => abrirModalProduto(0));
-
-    $('#campoImagem').addEventListener('change', async (ev) => {
-        const arq = ev.target.files[0];
-        if (!arq) return;
-        try {
-            imagemProdutoTemp = await redimensionarImagem(arq);
-            atualizarPreviewImagem();
-        } catch (err) {
-            notificar(err.message, 'erro');
-        }
-    });
-
-    $('#btnRemoverImg').addEventListener('click', () => {
-        imagemProdutoTemp = '';
-        $('#campoImagem').value = '';
-        atualizarPreviewImagem();
-    });
-
-    $('#formProduto').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const f = ev.target;
-        const id = Number(f.elements.id.value || 0);
-        const nome = f.elements.nome.value.trim();
-        const sku = f.elements.sku.value.trim();
-        const preco = Number(String(f.elements.preco.value).replace(',', '.'));
-        const estoque = Number(f.elements.estoque.value || 0);
-        const promoStr = String(f.elements.promo_preco.value).trim().replace(',', '.');
-        const promoPreco = promoStr === '' ? null : Number(promoStr);
+const FORMULARIOS = {
+    formLogin: (f) => {
+        const email = $('#loginEmail').value.trim().toLowerCase(), u = db.usuarios.find((x) => x.email.toLowerCase() === email && x.senha === $('#loginSenha').value);
+        if (mostrarErro('#erroLogin', u ? '' : 'E-mail ou senha incorretos.')) return;
+        if ($('#loginLembrar').checked) localStorage.setItem('lembrar_email', u.email); else localStorage.removeItem('lembrar_email');
+        db.historico_login.push({ id: proximoId('historico'), usuario_id: u.id, logou_em: new Date().toISOString() });
+        salvarBanco(); salvarSessao(u); atualizarAutenticacao();
+    },
+    formPesquisaInicio: (f) => {
+        const q = f.elements.q.value.trim();
+        if (pode('cadastros')) { abaProduto = 'publicado'; $('#buscaProduto').value = q; navegarPara('cadastros'); }
+        else if (pode('separacao')) { $('#buscaSeparacao').value = q; navegarPara('separacao'); }
+        f.reset();
+    },
+    formProduto: (f, ev) => {
+        const id = Number(f.elements.id.value || 0), nome = f.elements.nome.value.trim(), sku = f.elements.sku.value.trim();
+        const preco = Number(String(f.elements.preco.value).replace(',', '.')), estoque = Number(f.elements.estoque.value || 0);
+        const promoStr = String(f.elements.promo_preco.value).trim().replace(',', '.'), promo = promoStr === '' ? null : Number(promoStr);
         const status = ev.submitter?.dataset.status || 'publicado';
+        if (mostrarErro('#errosProduto', (!nome || !sku || Number.isNaN(preco) || preco < 0) ? 'Preencha nome, SKU e preço válido.'
+            : db.produtos.some((p) => p.sku.toLowerCase() === sku.toLowerCase() && p.id !== id) ? 'Já existe outro produto com este SKU.' : '')) return;
 
-        if (!nome || !sku || Number.isNaN(preco) || preco < 0) {
-            $('#errosProduto').textContent = 'Preencha nome, SKU e um preço válido.';
-            $('#errosProduto').hidden = false;
-            return;
-        }
-        if (db.produtos.some((p) => p.sku.toLowerCase() === sku.toLowerCase() && p.id !== id)) {
-            $('#errosProduto').textContent = 'Já existe outro produto cadastrado com este SKU.';
-            $('#errosProduto').hidden = false;
-            return;
-        }
-
-        const atual = db.produtos.find((p) => p.id === id);
-        const estoqueAntigo = atual ? Number(atual.estoque) : 0;
-
-        const registro = {
-            id: id || proximoId('produtos'),
-            nome,
-            sku,
-            preco,
-            estoque,
-            estoque_minimo: Number(f.elements.estoque_minimo.value || 0),
-            categoria_id: f.elements.categoria_id.value ? Number(f.elements.categoria_id.value) : null,
-            localizacao: f.elements.localizacao.value.trim(),
-            cod_barras: f.elements.cod_barras.value.trim(),
-            fornecedor: f.elements.fornecedor.value.trim(),
-            plataforma: f.elements.plataforma.value.trim(),
-            promo_dia: f.elements.promo_dia.value || '',
-            promo_preco: Number.isNaN(promoPreco) ? null : promoPreco,
-            breve_descricao: f.elements.breve_descricao.value.trim(),
-            descricao: f.elements.descricao.value.trim(),
-            imagem: imagemProdutoTemp,
-            status
+        const atual = db.produtos.find((p) => p.id === id), ant = atual ? Number(atual.estoque) : 0;
+        const reg = {
+            id: id || proximoId('produtos'), nome, sku, preco, estoque, estoque_minimo: Number(f.elements.estoque_minimo.value || 0),
+            categoria_id: f.elements.categoria_id.value ? Number(f.elements.categoria_id.value) : null, localizacao: f.elements.localizacao.value.trim(),
+            cod_barras: f.elements.cod_barras.value.trim(), fornecedor: f.elements.fornecedor.value.trim(), plataforma: f.elements.plataforma.value.trim(),
+            promo_dia: f.elements.promo_dia.value || '', promo_preco: Number.isNaN(promo) ? null : promo,
+            breve_descricao: f.elements.breve_descricao.value.trim(), descricao: f.elements.descricao.value.trim(), imagem: imgTemp, status
         };
-
-        if (atual) Object.assign(atual, registro);
-        else db.produtos.push(registro);
-
-        const diff = estoque - estoqueAntigo;
-        if (diff !== 0) registrarMovimentacao(registro.id, diff > 0 ? 'entrada' : 'saida', Math.abs(diff));
-
-        salvarBanco();
-        $('#modalProduto').close();
-        abaProduto = status;
-        renderizarProdutos();
-        notificar(status === 'rascunho' ? 'Rascunho salvo.' : 'Produto salvo com sucesso.');
-    });
-
-    $('#btnExcluirProduto').addEventListener('click', () => {
-        const id = Number($('#formProduto').elements.id.value);
-        if (!id) return;
-        confirmar('Excluir permanentemente este produto do estoque?', () => {
-            db.produtos = db.produtos.filter((p) => p.id !== id);
-            db.movimentacoes = db.movimentacoes.filter((m) => m.produto_id !== id);
-            db.pedido_itens = db.pedido_itens.filter((i) => i.produto_id !== id);
-            salvarBanco();
-            $('#modalProduto').close();
-            renderizarProdutos();
-            notificar('Produto excluído.');
-        });
-    });
-
-    // Vendas
-    $('#formVenda').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const f = ev.target;
-        const numero = f.elements.numero.value.trim();
-        const produtoId = Number(f.elements.produto_id.value);
-        const quantidade = Number(f.elements.quantidade.value);
-
-        if (!produtoId) {
-            $('#errosVenda').textContent = 'Selecione um produto válido.';
-            $('#errosVenda').hidden = false;
-            return;
-        }
-        if (db.pedidos.some((p) => p.numero === numero)) {
-            $('#errosVenda').textContent = 'Já existe um pedido com este número.';
-            $('#errosVenda').hidden = false;
-            return;
-        }
-        $('#errosVenda').hidden = true;
-
-        const pedidoId = proximoId('pedidos');
-        db.pedidos.push({
-            id: pedidoId,
-            numero,
-            destinatario: f.elements.destinatario.value.trim(),
-            transportadora: f.elements.transportadora.value.trim(),
-            data_emissao: f.elements.data_emissao.value,
-            volumes: null,
-            status: 'em_separacao',
-            criado_em: new Date().toISOString()
-        });
-        db.pedido_itens.push({ id: proximoId('pedido_itens'), pedido_id: pedidoId, produto_id: produtoId, quantidade });
-
-        salvarBanco();
-        f.reset();
-        f.elements.transportadora.value = 'Correio';
-        f.elements.quantidade.value = 1;
-        renderizarVendas();
-        notificar(`Pedido #${numero} enviado para separação.`);
-    });
-
-    // Separação: filtro e volumes
-    $('#buscaSeparacao').addEventListener('input', renderizarSeparacao);
-    $('#listaSeparacao').addEventListener('submit', (ev) => {
-        const formVol = ev.target.closest('[data-form-vol]');
-        if (!formVol) return;
-        ev.preventDefault();
-        const ped = db.pedidos.find((p) => p.id === Number(formVol.dataset.formVol));
-        const vol = Number(formVol.elements.volumes.value);
-        if (!ped || vol < 1) return;
-
-        ped.volumes = vol;
-        if (ped.status === 'separado') {
-            ped.status = 'pronto_envio';
-            abaSeparacao = 'pronto_envio';
-        }
-        salvarBanco();
-        notificar(`Volumes do pedido #${ped.numero} atualizados.`);
-        renderizarSeparacao();
-    });
-
-    // Configurações: nome, senha, resetar banco, usuários e categorias
-    $('#formNome').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const novo = $('#perfilNome').value.trim();
-        if (!novo) return;
-        const usu = db.usuarios.find((u) => u.id === sessao.id);
-        if (usu) usu.nome = novo;
-        salvarBanco();
-        salvarSessao({ ...sessao, nome: novo });
-        $('#infoUsuario').textContent = `${sessao.nome} • ${sessao.cargo}`;
-        notificar('Nome atualizado.');
-    });
-
-    $('#formSenha').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const f = ev.target;
-        const usu = db.usuarios.find((u) => u.id === sessao.id);
-        if (!usu || usu.senha !== f.elements.atual.value) return notificar('Senha atual incorreta.', 'erro');
-        if (f.elements.nova.value !== f.elements.confirmar.value) return notificar('A confirmação não confere.', 'erro');
-
-        usu.senha = f.elements.nova.value;
-        salvarBanco();
-        f.reset();
-        notificar('Senha alterada com sucesso.');
-    });
-
-    $('#btnResetarBanco').addEventListener('click', () => {
-        confirmar('Restaurar todos os produtos, pedidos e usuários para o estado inicial de demonstração?', () => {
-            db = dadosIniciais();
-            salvarBanco();
-            const meuUsuario = db.usuarios.find((u) => u.id === sessao.id) || db.usuarios[2];
-            salvarSessao(meuUsuario);
-            $('#infoUsuario').textContent = `${sessao.nome} • ${sessao.cargo}`;
-            renderizarConfiguracoes();
-            notificar('Dados de demonstração restaurados.');
-        });
-    });
-
-    $('#btnNovoUsuario').addEventListener('click', () => abrirModalUsuario(0));
-
-    $('#formUsuario').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const f = ev.target;
-        const id = Number(f.elements.id.value || 0);
+        if (atual) Object.assign(atual, reg); else db.produtos.push(reg);
+        if (estoque !== ant) registrarMov(reg.id, estoque > ant ? 'entrada' : 'saida', Math.abs(estoque - ant));
+        salvarBanco(); $('#modalProduto').close(); abaProduto = status; renderizarProdutos();
+        notificar(status === 'rascunho' ? 'Rascunho salvo.' : 'Produto salvo.');
+    },
+    formVenda: (f) => {
+        const numero = f.elements.numero.value.trim(), produto_id = Number(f.elements.produto_id.value);
+        if (mostrarErro('#errosVenda', !produto_id ? 'Selecione um produto.' : db.pedidos.some((p) => p.numero === numero) ? 'Número de pedido já existente.' : '')) return;
+        const pedido_id = proximoId('pedidos');
+        db.pedidos.push({ id: pedido_id, numero, destinatario: f.elements.destinatario.value.trim(), transportadora: f.elements.transportadora.value.trim(), data_emissao: f.elements.data_emissao.value, volumes: null, status: 'em_separacao', criado_em: new Date().toISOString() });
+        db.pedido_itens.push({ id: proximoId('pedido_itens'), pedido_id, produto_id, quantidade: Number(f.elements.quantidade.value) });
+        salvarBanco(); f.reset(); f.elements.transportadora.value = 'Correio'; f.elements.quantidade.value = 1;
+        renderizarVendas(); notificar(`Pedido #${numero} enviado para separação.`);
+    },
+    formNome: () => {
+        const novo = $('#perfilNome').value.trim(), u = db.usuarios.find((x) => x.id === sessao.id);
+        if (novo && u) { u.nome = novo; salvarBanco(); salvarSessao(u); notificar('Nome alterado.'); }
+    },
+    formSenha: (f) => {
+        const u = db.usuarios.find((x) => x.id === sessao.id);
+        if (!u || u.senha !== f.elements.atual.value) return notificar('Senha atual incorreta.', 'erro');
+        if (f.elements.nova.value !== f.elements.confirmar.value) return notificar('Confirmação não confere.', 'erro');
+        u.senha = f.elements.nova.value; salvarBanco(); f.reset(); notificar('Senha alterada.');
+    },
+    formUsuario: (f) => {
+        const id = Number(f.elements.id.value || 0), email = f.elements.email.value.trim(), senha = f.elements.senha.value;
+        if (mostrarErro('#errosUsuario', db.usuarios.some((u) => u.email.toLowerCase() === email.toLowerCase() && u.id !== id) ? 'E-mail já cadastrado.'
+            : ((!id || senha) && (senha.length < 6 || senha !== f.elements.confirmar.value)) ? 'Senha inválida ou confirmação diferente.' : '')) return;
+        const dados = { nome: f.elements.nome.value.trim(), email, telefone: f.elements.telefone.value.trim(), cargo: f.elements.cargo.value, ...(senha ? { senha } : {}) };
+        const u = db.usuarios.find((x) => x.id === id);
+        if (u) { Object.assign(u, dados); if (u.id === sessao.id) { salvarSessao(u); montarMenu(); } }
+        else db.usuarios.push({ id: proximoId('usuarios'), ...dados });
+        salvarBanco(); $('#modalUsuario').close(); renderizarConfig(); notificar('Usuário salvo.');
+    },
+    formCategoria: (f) => {
         const nome = f.elements.nome.value.trim();
-        const email = f.elements.email.value.trim();
-        const telefone = f.elements.telefone.value.trim();
-        const cargo = f.elements.cargo.value;
-        const senha = f.elements.senha.value;
-        const confirmarSenha = f.elements.confirmar.value;
-
-        if (db.usuarios.some((u) => u.email.toLowerCase() === email.toLowerCase() && u.id !== id)) {
-            $('#errosUsuario').textContent = 'Este e-mail já está em uso.';
-            $('#errosUsuario').hidden = false;
-            return;
-        }
-        if ((!id || senha) && (senha.length < 6 || senha !== confirmarSenha)) {
-            $('#errosUsuario').textContent = 'A senha deve ter no mínimo 6 caracteres e coincidir na confirmação.';
-            $('#errosUsuario').hidden = false;
-            return;
-        }
-
-        const existente = db.usuarios.find((u) => u.id === id);
-        if (existente) {
-            Object.assign(existente, { nome, email, telefone, cargo, ...(senha ? { senha } : {}) });
-            if (existente.id === sessao.id) {
-                salvarSessao(existente);
-                $('#infoUsuario').textContent = `${sessao.nome} • ${sessao.cargo}`;
-                montarMenu();
-            }
-        } else {
-            db.usuarios.push({ id: proximoId('usuarios'), nome, email, telefone, cargo, senha });
-        }
-
-        salvarBanco();
-        $('#modalUsuario').close();
-        renderizarConfiguracoes();
-        notificar(existente ? 'Usuário atualizado.' : 'Usuário adicionado.');
-    });
-
-    $('#formCategoria').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const nome = ev.target.elements.nome.value.trim();
-        if (!nome) return;
-        if (db.categorias.some((c) => c.nome.toLowerCase() === nome.toLowerCase())) {
-            return notificar('Esta categoria já existe.', 'erro');
-        }
+        if (!nome || db.categorias.some((c) => c.nome.toLowerCase() === nome.toLowerCase())) return notificar('Categoria já existente.', 'erro');
         db.categorias.push({ id: proximoId('categorias'), nome });
-        salvarBanco();
-        ev.target.reset();
-        renderizarConfiguracoes();
-        notificar('Categoria adicionada.');
-    });
-}
+        salvarBanco(); f.reset(); renderizarConfig(); notificar('Categoria adicionada.');
+    }
+};
 
-/* ==================== 12. INICIALIZAÇÃO ==================== */
+document.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    if (FORMULARIOS[f.id]) return FORMULARIOS[f.id](f, ev);
+    if (f.dataset.formVol) {
+        const ped = db.pedidos.find((p) => p.id === Number(f.dataset.formVol)), vol = Number(f.elements.volumes.value);
+        if (!ped || vol < 1) return;
+        ped.volumes = vol;
+        if (ped.status === 'separado') abaSeparacao = ped.status = 'pronto_envio';
+        salvarBanco(); renderizarSeparacao(); notificar(`Volumes do pedido #${ped.numero} salvos.`);
+    }
+});
+
+const irBaixo = () => { if (pode('cadastros')) { abaProduto = 'baixo'; navegarPara('cadastros'); } };
+$('#cardBaixoEstoque').addEventListener('click', irBaixo);
+$('#cardBaixoEstoque').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); irBaixo(); } });
+$('#buscaProduto').addEventListener('input', renderizarProdutos);
+$('#buscaSeparacao').addEventListener('input', renderizarSeparacao);
+$('#btnNovoProduto').addEventListener('click', () => abrirModalProduto(0));
+$('#btnNovoUsuario').addEventListener('click', () => abrirModalUsuario(0));
+$('#campoImagem').addEventListener('change', async (ev) => {
+    if (!ev.target.files[0]) return;
+    try { imgTemp = await redimensionarImagem(ev.target.files[0]); $('#previewImagem').src = imgTemp; $('#boxPreview').hidden = false; }
+    catch (err) { notificar(err.message, 'erro'); }
+});
+$('#btnRemoverImg').addEventListener('click', () => { imgTemp = ''; $('#campoImagem').value = ''; $('#boxPreview').hidden = true; });
+$('#btnExcluirProduto').addEventListener('click', () => {
+    const id = Number($('#formProduto').elements.id.value);
+    if (id) confirmar('Excluir este produto permanentemente?', () => {
+        db.produtos = db.produtos.filter((p) => p.id !== id);
+        db.movimentacoes = db.movimentacoes.filter((m) => m.produto_id !== id);
+        db.pedido_itens = db.pedido_itens.filter((i) => i.produto_id !== id);
+        salvarBanco(); $('#modalProduto').close(); renderizarProdutos(); notificar('Produto excluído.');
+    });
+});
+$('#btnResetarBanco').addEventListener('click', () => confirmar('Restaurar dados originais de demonstração?', () => {
+    db = dadosIniciais(); salvarBanco();
+    salvarSessao(db.usuarios.find((u) => u.id === sessao.id) || db.usuarios[2]);
+    renderizarConfig(); notificar('Dados restaurados.');
+}));
+
 aplicarTema(localStorage.getItem(CHAVE_TEMA) || 'escuro');
-iniciarEventos();
-atualizarVisaoAutenticacao();
+atualizarAutenticacao();
