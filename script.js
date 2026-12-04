@@ -216,21 +216,21 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
-function mostrarOcultarSenha() {
+function mostrarOcultarSenha(botao) {
   const campo = document.getElementById("input-senha");
-  const botao = event.target;
   if (campo.type === "password") {
     campo.type = "text";
-    botao.textContent = "Ocultar";
+    if (botao) botao.textContent = "Ocultar";
   } else {
     campo.type = "password";
-    botao.textContent = "Mostrar";
+    if (botao) botao.textContent = "Mostrar";
   }
 }
 
 function acessoRapido(email, senha) {
   document.getElementById("input-email").value = email;
   document.getElementById("input-senha").value = senha;
+  fazerLogin(new Event("submit"));
 }
 
 function abrirModalEsqueceuSenha() {

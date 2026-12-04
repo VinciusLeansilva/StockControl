@@ -466,16 +466,6 @@ color: #c62828;
 margin: 2px 0;
 }
 
-.badge-var-azul {
-background-color: #eaf3ff;
-color: #1565c0;
-padding: 3px 8px;
-border-radius: 4px;
-font-size: 12px;
-font-weight: 600;
-margin-right: 6px;
-}
-
 .cad-barra-topo {
 display: flex;
 justify-content: space-between;
