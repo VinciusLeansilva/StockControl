@@ -1,4 +1,4 @@
-const CHAVE_STORAGE = "stockcontrol_dados_v2";
+const CHAVE_STORAGE = "stockcontrol_dados";
 
 const dadosPadrao = {
   tema: "escuro",
@@ -21,7 +21,7 @@ const dadosPadrao = {
       local: "Matriz - A 21 Caixa 5 / Filial C22",
       breveDescricao: "Esta tampa é do tipo móvel superior, com acabamento seguro, indicada para a reposição e manutenção de lavadoras residenciais",
       descricaoCompleta: "- Marca: Lumina / EletroSul\n- Código: W11225557 (Substituído por W11393157)\n- Tipo: Tampa móvel superior\n- Material: Vidro temperado e acabamento plástico\n- Capacidade: 12kg / 13kg / 14kg\n- Cor: Borda cinza-escuro e vidro transparente\n- Conexão: Dispositivo de segurança mecânico para interrupção de ciclo",
-      imagem: "https://placehold.co/220x220/e6e6e6/333333?text=Tampa+Movel"
+      imagem: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=400&q=80"
     },
     {
       id: 2,
@@ -37,7 +37,7 @@ const dadosPadrao = {
       local: "Matriz - B 04 Caixa 2",
       breveDescricao: "Filtro coletor de fiapos original para secadoras de roupas.",
       descricaoCompleta: "- Marca: Lumina\n- Código: 326043145\n- Material: Tela sintética resistente",
-      imagem: "https://placehold.co/220x220/e6e6e6/333333?text=Filtro+Secadora"
+      imagem: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=400&q=80"
     },
     {
       id: 3,
@@ -53,7 +53,7 @@ const dadosPadrao = {
       local: "Matriz - A 12 Caixa 9",
       breveDescricao: "Válvula solenóide dupla de entrada de água 127V/220V.",
       descricaoCompleta: "- Marca: Lumina\n- Código: W11245250\n- Aplicação: Lavadoras automáticas",
-      imagem: "https://placehold.co/220x220/e6e6e6/333333?text=Valvula+Lavadora"
+      imagem: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=400&q=80"
     },
     {
       id: 4,
@@ -69,16 +69,80 @@ const dadosPadrao = {
       local: "Filial C22 - Corredor 3",
       breveDescricao: "Tampa superior articulada com vidro temperado para modelo L11.",
       descricaoCompleta: "- Marca: Lumina\n- Código: W10512610\n- Capacidade: 11kg",
-      imagem: "https://placehold.co/220x220/e6e6e6/333333?text=Tampa+L11"
+      imagem: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      id: 5,
+      nome: "Placa Eletrônica Interface Bivolt",
+      sku: "W11489201",
+      preco: 195.50,
+      estoque: 14,
+      promocao: "Padrão",
+      codBarras: "7891129489201",
+      fornecedor: "TechCircuit Componentes Ltda.",
+      plataforma: "Loja Virtual Central",
+      categoria: "Componentes e Peças",
+      local: "Matriz - D 02 Caixa 11",
+      breveDescricao: "Placa de controle painel frontal com LEDs indicadores e proteção contra umidade.",
+      descricaoCompleta: "- Tensão: 127V / 220V (Bivolt automático)\n- Código: W11489201\n- Revestimento: Resina epóxi impermeável\n- Compatibilidade: Linha Lava & Seca 10kg a 15kg",
+      imagem: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      id: 6,
+      nome: "Bomba de Drenagem Universal 127V",
+      sku: "326064812",
+      preco: 78.00,
+      estoque: 27,
+      promocao: "Dia Preço",
+      codBarras: "7891129648125",
+      fornecedor: "HidroMotor Brasil",
+      plataforma: "Portal Vendas Online",
+      categoria: "Componentes e Peças",
+      local: "Matriz - B 10 Caixa 4",
+      breveDescricao: "Eletrobomba de drenagem silenciosa para escoamento rápido de água.",
+      descricaoCompleta: "- Potência: 34W\n- Frequência: 60Hz\n- Tensão: 127V\n- Corpo: Termoplástico de alta resistência térmica",
+      imagem: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      id: 7,
+      nome: "Sensor Degelo Refrigerador Frost Free",
+      sku: "W10709312",
+      preco: 34.90,
+      estoque: 55,
+      promocao: "Padrão",
+      codBarras: "7891129709312",
+      fornecedor: "TermoControl Indústria",
+      plataforma: "Loja Virtual Central",
+      categoria: "Casa Inteligente",
+      local: "Filial C22 - Prateleira 1",
+      breveDescricao: "Sensor de temperatura NTC 2.7K original para sistemas Frost Free.",
+      descricaoCompleta: "- Resistência nominal: 2.7k Ohms a 25°C\n- Comprimento do cabo: 45cm\n- Conector: Engate rápido padrão fábrica",
+      imagem: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      id: 8,
+      nome: "Kit Amortecedores Suspensão Lavadora",
+      sku: "W11312890",
+      preco: 119.90,
+      estoque: 6,
+      promocao: "Queima Estoque",
+      codBarras: "7891129312890",
+      fornecedor: "EletroSul Indústria S.A.",
+      plataforma: "Portal Vendas Online",
+      categoria: "Periféricos e Acessórios",
+      local: "Matriz - C 08 Caixa 3",
+      breveDescricao: "Conjunto com 4 hastes de suspensão reforçadas para redução de ruído e vibração.",
+      descricaoCompleta: "- Conteúdo: 4 varões de suspensão + 4 molas + copos guia\n- Comprimento: 62cm\n- Indicação: Elimina trepidação excessiva na centrifugação",
+      imagem: "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=400&q=80"
     }
   ],
 
   movimentacoes: [
-    { dataHora: "20/05/2024 10:45", tipo: "Entrada", produto: "Teclado Mecânico RGB", quantidade: "+50 un.", usuario: "Administrador" },
-    { dataHora: "20/05/2024 09:30", tipo: "Saída", produto: "Mouse Gamer Pro", quantidade: "-15 un.", usuario: "Administrador" },
-    { dataHora: "20/05/2024 08:15", tipo: "Entrada", produto: "Monitor 24\" Full HD", quantidade: "+20 un.", usuario: "João Silva" },
-    { dataHora: "19/05/2024 16:50", tipo: "Saída", produto: "Headset Bluetooth", quantidade: "-10 un.", usuario: "Maria Souza" },
-    { dataHora: "19/05/2024 14:20", tipo: "Entrada", produto: "Cadeira Escritório Premium", quantidade: "+5 un.", usuario: "Administrador" }
+    { dataHora: "04/12/2026 16:40", tipo: "Entrada", produto: "Placa Eletrônica Interface Bivolt", quantidade: "+14 un.", usuario: "Gustavo" },
+    { dataHora: "04/12/2026 14:15", tipo: "Saída", produto: "Bomba de Drenagem Universal 127V", quantidade: "-8 un.", usuario: "Vitor" },
+    { dataHora: "03/12/2026 11:20", tipo: "Entrada", produto: "Sensor Degelo Refrigerador Frost Free", quantidade: "+30 un.", usuario: "Gustavo" },
+    { dataHora: "02/12/2026 17:05", tipo: "Saída", produto: "Tampa Móvel de Vidro da Lavadora Lumina", quantidade: "-5 un.", usuario: "Maria" },
+    { dataHora: "01/12/2026 09:30", tipo: "Entrada", produto: "Kit Amortecedores Suspensão Lavadora", quantidade: "+10 un.", usuario: "Gustavo" }
   ],
 
   pedidos: [
@@ -91,9 +155,9 @@ const dadosPadrao = {
       categoria: "Tampa de Máquina de lavar",
       quantidade: 15,
       localizacao: "A-01",
-      entrada: "25/05/2026",
-      dataPedido: "29/05/2026",
-      dataEmissao: "09/06/2026",
+      entrada: "01/12/2026",
+      dataPedido: "02/12/2026",
+      dataEmissao: "04/12/2026",
       transportadora: "Transportadora Rápida",
       volumes: 1,
       statusSep: "Em separação",
@@ -101,23 +165,60 @@ const dadosPadrao = {
       itensNota: [
         { produto: "Tampa Móvel de Vidro da Lavadora Lumina", sku: "W11225557", quantidade: 10, transportadora: "Transportadora Rápida" }
       ]
+    },
+    {
+      id: 2,
+      numeroPedido: "1386",
+      numeroNota: "1352",
+      cliente: "Refrigeração Sul Ltda.",
+      codigoInterno: "10160",
+      categoria: "Componentes e Peças",
+      quantidade: 8,
+      localizacao: "D-02",
+      entrada: "02/12/2026",
+      dataPedido: "03/12/2026",
+      dataEmissao: "04/12/2026",
+      transportadora: "Expresso Catarinense",
+      volumes: 2,
+      statusSep: "Separado",
+      statusAtivo: "Ativo",
+      itensNota: [
+        { produto: "Placa Eletrônica Interface Bivolt", sku: "W11489201", quantidade: 3, transportadora: "Expresso Catarinense" },
+        { produto: "Sensor Degelo Refrigerador Frost Free", sku: "W10709312", quantidade: 5, transportadora: "Expresso Catarinense" }
+      ]
+    },
+    {
+      id: 3,
+      numeroPedido: "1387",
+      numeroNota: "1353",
+      cliente: "Assistência Técnica Joinville",
+      codigoInterno: "10161",
+      categoria: "Componentes e Peças",
+      quantidade: 4,
+      localizacao: "B-10",
+      entrada: "03/12/2026",
+      dataPedido: "04/12/2026",
+      dataEmissao: "04/12/2026",
+      transportadora: "Jadlog Logística",
+      volumes: 1,
+      statusSep: "Pronto para envio",
+      statusAtivo: "Ativo",
+      itensNota: [
+        { produto: "Bomba de Drenagem Universal 127V", sku: "326064812", quantidade: 4, transportadora: "Jadlog Logística" }
+      ]
     }
   ],
 
   usuarios: [
-    { id: 1, nome: "Felipe", email: "Estoquista@gmail.com", telefone: "(11) 98888-1111", cargo: "Estoquista", senha: "123" },
-    { id: 2, nome: "Vitor", email: "Assistente@gmail.com", telefone: "(11) 98888-2222", cargo: "Assistente", senha: "123" },
-    { id: 3, nome: "Gustavo", email: "Gerente@gmail.com", telefone: "(11) 98888-3333", cargo: "Gerente", senha: "123" },
-    { id: 4, nome: "João", email: "Supervisor@gmail.com", telefone: "(11) 98888-4444", cargo: "Supervisor", senha: "123" },
-    { id: 5, nome: "Maria", email: "Vendedor@gmail.com", telefone: "(11) 98888-5555", cargo: "Vendedor", senha: "123" }
+    { id: 1, nome: "Gustavo", email: "gerente.stockcontrol@gmail.com", telefone: "(11) 98888-3333", cargo: "Gerente", senha: "123" },
+    { id: 2, nome: "Maria", email: "vendedor.stockcontrol@gmail.com", telefone: "(11) 98888-5555", cargo: "Vendedor", senha: "123" },
+    { id: 3, nome: "Vitor", email: "assistente.stockcontrol@gmail.com", telefone: "(11) 98888-2222", cargo: "Assistente", senha: "123" }
   ],
 
   historicoAtividades: [
-    { nome: "Felipe", cargo: "Estoquista", logou: "14:23" },
-    { nome: "Vitor", cargo: "Assistente", logou: "12:45" },
     { nome: "Gustavo", cargo: "Gerente", logou: "10:20" },
-    { nome: "João", cargo: "Supervisor", logou: "09:06" },
-    { nome: "Maria", cargo: "Vendedor", logou: "08:06" }
+    { nome: "Maria", cargo: "Vendedor", logou: "09:15" },
+    { nome: "Vitor", cargo: "Assistente", logou: "08:06" }
   ],
 
   categorias: [
@@ -129,7 +230,8 @@ const dadosPadrao = {
   ],
 
   chamadosSuporte: [
-    { protocolo: "SUP-1024", assunto: "Dúvida sobre etiqueta de expedição", status: "Respondido", data: "08/06/2026" }
+    { protocolo: "SUP-1024", assunto: "Dúvida sobre etiqueta de expedição", status: "Respondido", data: "02/12/2026" },
+    { protocolo: "SUP-1025", assunto: "Solicitação de ajuste de saldo de inventário", status: "Aberto", data: "04/12/2026" }
   ]
 };
 
@@ -140,6 +242,19 @@ let produtoEmEdicaoId = null;
 let imagemProdutoTemp = "";
 let pedidoSelecionadoId = 1;
 let usuarioSelecionadoId = null;
+
+function obterPermissoesCargo(cargo) {
+  if (cargo === "Gerente") {
+    return { vendas: true, cadastros: true, avancadoGerente: true };
+  }
+  if (cargo === "Vendedor") {
+    return { vendas: true, cadastros: true, avancadoGerente: false };
+  }
+  if (cargo === "Assistente") {
+    return { vendas: false, cadastros: true, avancadoGerente: false };
+  }
+  return { vendas: false, cadastros: false, avancadoGerente: false };
+}
 
 function carregarBanco() {
   try {
@@ -227,12 +342,6 @@ function mostrarOcultarSenha(botao) {
   }
 }
 
-function acessoRapido(email, senha) {
-  document.getElementById("input-email").value = email;
-  document.getElementById("input-senha").value = senha;
-  fazerLogin(new Event("submit"));
-}
-
 function abrirModalEsqueceuSenha() {
   abrirModal(
     "Recuperar Senha",
@@ -269,7 +378,13 @@ function fazerLogin(event) {
   );
 
   if (!usuarioEncontrado && email && senha) {
-    const cargoInferido = email.toLowerCase().includes("assistente") ? "Assistente" : "Gerente";
+    const emailLower = email.toLowerCase();
+    let cargoInferido = "Gerente";
+    if (emailLower.includes("assistente")) cargoInferido = "Assistente";
+    else if (emailLower.includes("vendedor")) cargoInferido = "Vendedor";
+    else if (emailLower.includes("estoquista")) cargoInferido = "Estoquista";
+    else if (emailLower.includes("supervisor")) cargoInferido = "Supervisor";
+
     usuarioEncontrado = {
       id: Date.now(),
       nome: email.split("@")[0],
@@ -297,7 +412,11 @@ function fazerLogin(event) {
 
 function fazerLogout() {
   banco.usuarioLogado = null;
+  produtoEmEdicaoId = null;
+  imagemProdutoTemp = "";
+  fecharModal();
   salvarBanco();
+  document.getElementById("sidebar").classList.remove("aberta-mobile");
   document.getElementById("sistema-wrapper").classList.add("oculto");
   document.getElementById("tela-login").classList.remove("oculto");
 }
@@ -308,16 +427,16 @@ function iniciarInterfaceLogada() {
 
   aplicarTema();
 
-  const ehGerente = banco.usuarioLogado.cargo === "Gerente";
-  document.getElementById("mobile-cargo").textContent = banco.usuarioLogado.cargo;
+  const cargoAtual = banco.usuarioLogado.cargo;
+  const perms = obterPermissoesCargo(cargoAtual);
+  document.getElementById("mobile-cargo").textContent = cargoAtual;
 
-  const itensSomenteGerente = document.querySelectorAll(".somente-gerente");
-  itensSomenteGerente.forEach((el) => {
-    if (ehGerente) {
-      el.classList.remove("oculto");
-    } else {
-      el.classList.add("oculto");
-    }
+  document.querySelectorAll(".perm-vendas").forEach((el) => {
+    el.classList.toggle("oculto", !perms.vendas);
+  });
+
+  document.querySelectorAll(".perm-cadastros").forEach((el) => {
+    el.classList.toggle("oculto", !perms.cadastros);
   });
 
   abrirTela("dashboard");
@@ -340,6 +459,32 @@ function alternarMenuMobile() {
 }
 
 function abrirTela(nomeTela) {
+  const cargoAtual = banco.usuarioLogado ? banco.usuarioLogado.cargo : "Estoquista";
+  const perms = obterPermissoesCargo(cargoAtual);
+
+  const telasRestritasGerente = [
+    "gerenciar-usuarios",
+    "adicionar-usuario",
+    "historico-atividades",
+    "gerenciar-categorias",
+    "adicionar-categoria"
+  ];
+
+  if (nomeTela === "vendas" && !perms.vendas) {
+    mostrarAviso("Acesso restrito para o cargo " + cargoAtual + ".");
+    return;
+  }
+
+  if (nomeTela === "cadastros" && !perms.cadastros) {
+    mostrarAviso("Acesso restrito para o cargo " + cargoAtual + ".");
+    return;
+  }
+
+  if (telasRestritasGerente.includes(nomeTela) && !perms.avancadoGerente) {
+    mostrarAviso("Acesso restrito ao Gerente.");
+    return;
+  }
+
   telaAtual = nomeTela;
 
   document.getElementById("sidebar").classList.remove("aberta-mobile");
@@ -543,7 +688,7 @@ function montarFormularioProduto() {
           <div class="caixa-imagem-produto">
             <strong style="font-size: 13px;">Imagens</strong>
             <div class="preview-foto">
-              <img id="img-preview-prod" src="${img}" alt="Produto" style="max-width: 100%; max-height: 155px;" />
+              <img id="img-preview-prod" src="${img}" alt="Produto" style="max-width: 100%; max-height: 155px; object-fit: cover;" />
             </div>
             <input type="file" id="input-foto-prod" accept="image/*" class="oculto" onchange="carregarFotoProduto(event)" />
             <button type="button" class="btn-cinza" style="width: 100%; font-size: 12px;" onclick="document.getElementById('input-foto-prod').click()">
@@ -689,18 +834,21 @@ function montarListaProdutosCadastrados() {
     .map(
       (p) => `
       <div class="card-produto-item item-filtravel-cad">
-        <div class="card-produto-dados">
-          <div>
-            <div style="font-size: 12px; color: var(--texto-suave);">Produto:</div>
-            <div style="font-weight: 600;">${p.nome}</div>
-          </div>
-          <div>
-            <div style="font-size: 12px; color: var(--texto-suave);">SKU:</div>
-            <div>${p.sku}</div>
-          </div>
-          <div>
-            <div style="font-size: 12px; color: var(--texto-suave);">Preço:</div>
-            <div style="font-weight: 600; color: var(--azul-claro);">${formatarMoeda(p.preco)}</div>
+        <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
+          <img src="${p.imagem || 'https://placehold.co/80x80/2a2a2a/888888?text=Foto'}" alt="${p.nome}" style="width: 64px; height: 64px; object-fit: cover; border-radius: 4px; border: 1px solid var(--borda); flex-shrink: 0;" />
+          <div class="card-produto-dados" style="flex: 1; margin-bottom: 0;">
+            <div>
+              <div style="font-size: 12px; color: var(--texto-suave);">Produto:</div>
+              <div style="font-weight: 600;">${p.nome}</div>
+            </div>
+            <div>
+              <div style="font-size: 12px; color: var(--texto-suave);">SKU:</div>
+              <div>${p.sku}</div>
+            </div>
+            <div>
+              <div style="font-size: 12px; color: var(--texto-suave);">Preço:</div>
+              <div style="font-weight: 600; color: var(--azul-claro);">${formatarMoeda(p.preco)}</div>
+            </div>
           </div>
         </div>
         <div style="font-size: 12px; color: var(--texto-suave); margin-bottom: 10px;">
@@ -754,6 +902,50 @@ function confirmarExclusaoProduto(id) {
   mudarSubCadastros("estoque");
 }
 
+function abrirModalExcluirPedido(id, telaOrigem) {
+  const pedido = banco.pedidos.find((p) => p.id === id);
+  if (!pedido) return;
+
+  const nomesPorTela = {
+    vendas: { titulo: "Excluir Venda", item: "esta venda" },
+    separacao: { titulo: "Excluir Separação", item: "este pedido da separação" },
+    expedicao: { titulo: "Excluir Expedição", item: "este registro da expedição" }
+  };
+
+  const info = nomesPorTela[telaOrigem] || { titulo: "Excluir Registro", item: "este registro" };
+
+  abrirModal(
+    `StockControl - ${info.titulo}`,
+    `
+      <p style="font-weight: bold; margin-bottom: 8px;">
+        Tem certeza de que deseja excluir ${info.item} (#${pedido.numeroPedido})?
+      </p>
+      <p style="font-size: 13px; color: #cccccc;">
+        Obs: O registro será removido permanentemente do sistema.
+      </p>
+    `,
+    `
+      <button type="button" class="btn-cinza" onclick="fecharModal()">Não</button>
+      <button type="button" class="btn-borda-vermelha" onclick="confirmarExclusaoPedido(${id}, '${telaOrigem}')">Sim</button>
+    `
+  );
+}
+
+function confirmarExclusaoPedido(id, telaOrigem) {
+  banco.pedidos = banco.pedidos.filter((p) => p.id !== id);
+  salvarBanco();
+  fecharModal();
+
+  const mensagens = {
+    vendas: "Venda excluída com sucesso.",
+    separacao: "Separação excluída com sucesso.",
+    expedicao: "Registro de expedição excluído com sucesso."
+  };
+
+  mostrarAviso(mensagens[telaOrigem] || "Registro excluído com sucesso.");
+  abrirTela(telaOrigem);
+}
+
 function renderizarSeparacao() {
   const emSep = banco.pedidos.filter((p) => p.statusSep === "Em separação").length;
   const separado = banco.pedidos.filter((p) => p.statusSep === "Separado").length;
@@ -770,7 +962,12 @@ function renderizarSeparacao() {
         <td>${p.localizacao}</td>
         <td>${p.entrada}</td>
         <td><span style="color: #66bb6a; font-weight: bold;">${p.statusAtivo}</span></td>
-        <td><button type="button" class="btn-borda-azul">Abrir Nota</button></td>
+        <td>
+          <div style="display: flex; gap: 6px; flex-wrap: nowrap;">
+            <button type="button" class="btn-borda-azul" onclick="event.stopPropagation(); abrirDadosNota(${p.id})">Abrir Nota</button>
+            <button type="button" class="btn-borda-vermelha" onclick="event.stopPropagation(); abrirModalExcluirPedido(${p.id}, 'separacao')">Excluir</button>
+          </div>
+        </td>
       </tr>
     `
     )
@@ -812,11 +1009,11 @@ function renderizarSeparacao() {
               <th>Localização</th>
               <th>Entrada</th>
               <th>Status</th>
-              <th>Ação</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
-            ${linhas}
+            ${linhas || '<tr><td colspan="8">Nenhum pedido na separação.</td></tr>'}
           </tbody>
         </table>
       </div>
@@ -879,9 +1076,9 @@ function salvarNovoPedido(nomeProd, skuProd) {
     categoria: "Componentes e Peças",
     quantidade: qtd,
     localizacao: "A-02",
-    entrada: "09/06/2026",
-    dataPedido: "09/06/2026",
-    dataEmissao: "09/06/2026",
+    entrada: "04/12/2026",
+    dataPedido: "04/12/2026",
+    dataEmissao: "04/12/2026",
     transportadora: transp,
     volumes: 1,
     statusSep: "Em separação",
@@ -1101,6 +1298,7 @@ function renderizarVendas() {
               <th>Data</th>
               <th>Transportadora</th>
               <th>Status</th>
+              <th>Ação</th>
             </tr>
           </thead>
           <tbody>
@@ -1113,10 +1311,13 @@ function renderizarVendas() {
                 <td>${p.dataPedido}</td>
                 <td>${p.transportadora}</td>
                 <td>${p.statusSep}</td>
+                <td>
+                  <button type="button" class="btn-borda-vermelha" onclick="abrirModalExcluirPedido(${p.id}, 'vendas')">Excluir</button>
+                </td>
               </tr>
             `
               )
-              .join("")}
+              .join("") || '<tr><td colspan="6">Nenhuma venda registrada.</td></tr>'}
           </tbody>
         </table>
       </div>
@@ -1147,9 +1348,9 @@ function registrarVenda(event) {
     categoria: "Venda Direta",
     quantidade: qtd,
     localizacao: prod.local,
-    entrada: "09/06/2026",
-    dataPedido: "09/06/2026",
-    dataEmissao: "09/06/2026",
+    entrada: "04/12/2026",
+    dataPedido: "04/12/2026",
+    dataEmissao: "04/12/2026",
     transportadora: "Transportadora Rápida",
     volumes: 1,
     statusSep: "Em separação",
@@ -1182,11 +1383,16 @@ function renderizarExpedicao() {
         <td>${p.volumes} vol.</td>
         <td><strong>${p.statusSep}</strong></td>
         <td>
-          ${
-            p.statusSep !== "Pronto para envio"
-              ? `<button type="button" class="btn-azul" onclick="marcarProntoEnvio(${p.id})">Liberar Envio</button>`
-              : `<span style="color: #66bb6a;">Liberado</span>`
-          }
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: nowrap;">
+            <div style="width: 118px; flex-shrink: 0;">
+              ${
+                p.statusSep !== "Pronto para envio"
+                  ? `<button type="button" class="btn-azul" style="width: 100%; padding: 7px 10px;" onclick="marcarProntoEnvio(${p.id})">Liberar Envio</button>`
+                  : `<span style="color: #66bb6a; font-weight: 600; display: inline-block;">Liberado</span>`
+              }
+            </div>
+            <button type="button" class="btn-borda-vermelha" onclick="abrirModalExcluirPedido(${p.id}, 'expedicao')">Excluir</button>
+          </div>
         </td>
       </tr>
     `
@@ -1206,11 +1412,11 @@ function renderizarExpedicao() {
               <th>Transportadora</th>
               <th>Volumes</th>
               <th>Status</th>
-              <th>Ação</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
-            ${linhas}
+            ${linhas || '<tr><td colspan="7">Nenhum pedido na expedição.</td></tr>'}
           </tbody>
         </table>
       </div>
@@ -1285,7 +1491,7 @@ function enviarChamadoSuporte(event) {
   banco.chamadosSuporte.unshift({
     protocolo: "SUP-" + Math.floor(1000 + Math.random() * 9000),
     assunto: assunto,
-    data: "09/06/2026",
+    data: "04/12/2026",
     status: "Aberto"
   });
   salvarBanco();
@@ -1295,6 +1501,27 @@ function enviarChamadoSuporte(event) {
 
 function renderizarConfiguracoes() {
   const user = banco.usuarioLogado || { nome: "Exemplo", senha: "123", cargo: "Gerente" };
+  const ehGerente = user.cargo === "Gerente";
+
+  const blocoGerenteHtml = ehGerente
+    ? `
+    <div class="caixa">
+      <h2 style="font-size: 16px; margin-bottom: 14px;">Configurações avançadas (Apenas Gerente)</h2>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 320px;">
+        <button type="button" class="btn-cinza" style="text-align: left;" onclick="abrirTela('gerenciar-usuarios')">
+          Gerenciar usuários →
+        </button>
+        <button type="button" class="btn-cinza" style="text-align: left;" onclick="abrirTela('historico-atividades')">
+          Histórico de atividades →
+        </button>
+        <button type="button" class="btn-cinza" style="text-align: left;" onclick="abrirTela('gerenciar-categorias')">
+          Gerenciar categorias/tags →
+        </button>
+      </div>
+    </div>
+  `
+    : "";
 
   document.getElementById("area-dinamica").innerHTML = `
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
@@ -1328,21 +1555,7 @@ function renderizarConfiguracoes() {
       </div>
     </div>
 
-    <div class="caixa">
-      <h2 style="font-size: 16px; margin-bottom: 14px;">Configurações avançadas (Apenas Gerente)</h2>
-
-      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 320px;">
-        <button type="button" class="btn-cinza" style="text-align: left;" onclick="abrirTela('gerenciar-usuarios')">
-          Gerenciar usuários →
-        </button>
-        <button type="button" class="btn-cinza" style="text-align: left;" onclick="abrirTela('historico-atividades')">
-          Histórico de atividades →
-        </button>
-        <button type="button" class="btn-cinza" style="text-align: left;" onclick="abrirTela('gerenciar-categorias')">
-          Gerenciar categorias/tags →
-        </button>
-      </div>
-    </div>
+    ${blocoGerenteHtml}
   `;
 }
 
@@ -1493,9 +1706,9 @@ function renderizarAdicionarUsuario() {
           <select id="novo-user-cargo" class="campo">
             <option value="Estoquista">Estoquista</option>
             <option value="Assistente">Assistente</option>
-            <option value="Gerente">Gerente</option>
-            <option value="Supervisor">Supervisor</option>
             <option value="Vendedor">Vendedor</option>
+            <option value="Supervisor">Supervisor</option>
+            <option value="Gerente">Gerente</option>
           </select>
         </div>
 
